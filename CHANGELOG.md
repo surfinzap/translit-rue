@@ -1,5 +1,11 @@
 # Changelog for Rusyn transliterate
 
+## 4.0.1 // TBD
+
+### 🐛 Fixes
+- Fixed `Ňe`, `Ňo` and `Ňu` producing a Latin `H` instead of a Cyrillic `Н` (e.g. `Ňej` gave `Гєй` instead of `Нєй`)
+
+
 
 ## 4.0.0 // 2026-08-07
 
