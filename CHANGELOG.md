@@ -3,6 +3,7 @@
 ## 4.0.1 // TBD
 
 ### 🐛 Fixes
+- Fixed repeated standalone `jo` words being inconsistently transliterated when separated by a single character.
 - Fixed `Ňe`, `Ňo` and `Ňu` producing a Latin `H` instead of a Cyrillic `Н` (e.g. `Ňej` gave `Гєй` instead of `Нєй`)
 
 

@@ -35,3 +35,20 @@ describe("Module tests:\n", () => {
     });
   });
 });
+
+describe("Repeated standalone jo", () => {
+  for (const [input, expected] of [
+    ["jo jo", "ё ё"],
+    ["JO JO", "Ё Ё"],
+    ["(jo) (jo)", "(ё) (ё)"],
+    ["jo joj jov jo", "ё ёй ёв ё"],
+    ["Jo Jo", "Ё Ё"],
+    ["jo,jo", "ё,ё"],
+    ["jo-jo-jo", "ё-ё-ё"],
+    ["jo\u00a0jo", "ё\u00a0ё"],
+  ]) {
+    it(`transliterates each standalone jo in ${input}`, () => {
+      expect(translit(input, "latCyr")).toBe(expected);
+    });
+  }
+});
