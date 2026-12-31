@@ -225,8 +225,6 @@ export const mapping = {
     "R’jo": "Рьё",
     "r’jo": "рьё",
 
-    "bji": "бъї",
-
     // b, p, v, m, f + jo
     // they have no soft form in Latin, so “ё” after them is “jo” and not “’o”
     // other consonants are left out on purpose: “йо” stays in Pchjongjang → Пхйонґянґ
@@ -268,6 +266,10 @@ export const mapping = {
     // haven’t found examples for:
     // t + ja, je, ji, jo, ju
     // l + ja, je, ji, jo, ju
+  },
+  "hardSignAfterB": {
+    // Cyrillic → Latin only: “ъ” is not written after “б” (objisty → обїсти), but the older spelling “объїсти” is still read
+    "bji": "бъї",
   },
   "softVowels": {
     "ja": "я",

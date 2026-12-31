@@ -209,7 +209,6 @@ var u = {
 		Zju: "Зъю",
 		"R’jo": "Рьё",
 		"r’jo": "рьё",
-		bji: "бъї",
 		bjo: "бё",
 		Bjo: "Бё",
 		pjo: "пё",
@@ -241,6 +240,7 @@ var u = {
 		Njo: "Нъё",
 		Nju: "Нъю"
 	},
+	hardSignAfterB: { bji: "бъї" },
 	softVowels: {
 		ja: "я",
 		je: "є",
@@ -463,6 +463,7 @@ function D(e) {
 		u.exceptionsCapitalized,
 		u.exceptions,
 		u.dtnlVowel,
+		u.hardSignAfterB,
 		u.hardConsonants,
 		u.dtnlAtWordEnd,
 		u.digraphs,

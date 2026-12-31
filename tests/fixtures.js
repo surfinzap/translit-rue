@@ -79,7 +79,12 @@ export let words = {
   "Jožkovomu": "Йожковому",
 
   "ser’jozno": "серьёзно",
-  "objisty": "объїсти",
+  "objisty": "обїсти",
+  "objidnaty": "обїднати",
+  "Objidnaty": "Обїднати",
+  "objidnavka": "обїднавка",
+  "objimaty": "обїмати",
+  "odjisty": "одъїсти",
   "zjazvene": "зъязвене",
   "Zjavyla": "Зъявила",
   "Myž’ko": "Мижько",

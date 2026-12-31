@@ -159,6 +159,7 @@ export function applyTransformations(string) {
     mapping.exceptionsCapitalized,
     mapping.exceptions,
     mapping.dtnlVowel,
+    mapping.hardSignAfterB,
     mapping.hardConsonants,
     mapping.dtnlAtWordEnd,
     mapping.digraphs,

@@ -143,6 +143,18 @@ describe("jo after b, p, v, m, f", () => {
   });
 });
 
+describe("Older spelling with ъ after б", () => {
+  for (const [cyrillic, latin] of [
+    ["объїсти", "objisty"],
+    ["Объїсти", "Objisty"],
+    ["ОБЪЇСТИ", "OBJISTY"],
+  ]) {
+    it(`${cyrillic} → ${latin}, one way only`, () => {
+      expect(translit(cyrillic, "cyrLat")).toBe(latin);
+    });
+  }
+});
+
 describe("’e after c, s, r, z, ž", () => {
   // single syllables, because not every pair has an example word
   for (const [latin, cyrillic] of [
