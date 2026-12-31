@@ -118,6 +118,31 @@ describe("No word boundary after an accented letter", () => {
   }
 });
 
+describe("jo after b, p, v, m, f", () => {
+  // single syllables, because not every pair has an example word
+  for (const [latin, cyrillic] of [
+    ["bjo", "бё"],
+    ["pjo", "пё"],
+    ["vjo", "вё"],
+    ["mjo", "мё"],
+    ["fjo", "фё"],
+    ["Bjo", "Бё"],
+    ["Pjo", "Пё"],
+    ["Vjo", "Вё"],
+    ["Mjo", "Мё"],
+    ["Fjo", "Фё"],
+  ]) {
+    it(`${latin} ↔ ${cyrillic}`, () => {
+      expect(translit(latin, "latCyr")).toBe(cyrillic);
+      expect(translit(cyrillic, "cyrLat")).toBe(latin);
+    });
+  }
+
+  it("b’o → бё, one way only", () => {
+    expect(translit("b’o", "latCyr")).toBe("бё");
+  });
+});
+
 // made-up strings; the escapes show that the letter is Cyrillic, a Latin “Ë” looks the same
 describe("Capital ’O outside of an uppercase word", () => {
   for (const [latin, cyrillic] of [

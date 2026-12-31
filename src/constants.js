@@ -217,6 +217,20 @@ export const mapping = {
 
     "bji": "бъї",
 
+    // b, p, v, m, f + jo
+    // they have no soft form in Latin, so “ё” after them is “jo” and not “’o”
+    // other consonants are left out on purpose: “йо” stays in Pchjongjang → Пхйонґянґ
+    "bjo": "бё",
+    "Bjo": "Бё",
+    "pjo": "пё",
+    "Pjo": "Пё",
+    "vjo": "вё",
+    "Vjo": "Вё",
+    "mjo": "мё",
+    "Mjo": "Мё",
+    "fjo": "фё",
+    "Fjo": "Фё",
+
     // d + ja, je, ji, jo, ju
     "dja": "дъя",
     "dje": "дъє",

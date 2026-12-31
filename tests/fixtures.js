@@ -243,6 +243,16 @@ export let words = {
   "leoparďij": "леопардїй",
   "beznaďijno": "безнадїйно",
 
+  // b, p, v, m, f + jo
+  "bjo": "бё",
+  "Bjo": "Бё",
+  "Vorobjov": "Воробёв",
+  "Solovjov": "Соловёв",
+  "fjord": "фёрд",
+  "Fjord": "Фёрд",
+  // false positive: “йо” after another consonant
+  "Pchjongjang": "Пхйонґянґ",
+
   // d + ja, je, ji, jo, ju
   "predjidlo": "предъїдло",
   "adjektiviv": "адъєктівів",
