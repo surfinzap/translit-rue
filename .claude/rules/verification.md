@@ -30,7 +30,7 @@ The banner in `dist/` holds the version and the current year, so the first build
 
 ## Agent instructions
 
-`AGENTS.md`, the rules and the skill restate source files and rot silently, because they sit apart from the code. When you change a file on the left, check the file on the right in the same change:
+`AGENTS.md`, the rules and the skills restate source files and rot silently, because they sit apart from the code. When you change a file on the left, check the file on the right in the same change:
 
 | Changing | Check |
 | --- | --- |
@@ -40,7 +40,9 @@ The banner in `dist/` holds the version and the current year, so the first build
 | the files in `tests/` | `implementation.md`: *Writing tests* |
 | `vite.config.mjs` | this file: the banner; `implementation.md`: the lookbehind rule |
 | `package.json` scripts and lint-staged, `.husky/`, `.github/workflows/` | this file; `AGENTS.md`: the hook gotcha |
+| the Node version in `.github/workflows/`, a `pnpm-workspace.yaml` added | `translit-update-dependencies` |
+| the file names in `dist/`, the exports of `src/translit.js` | `translit-release-notes`: `compare-examples.mjs` |
 | `.prettierrc`, `.editorconfig` | `AGENTS.md`: CRLF; this file: `format:check` |
-| a rule or a skill added or renamed | the tables in `AGENTS.md`; `translit-implement` if it reads that file |
+| a rule or a skill added or renamed | the tables in `AGENTS.md`; the skills that read that file |
 
 One rule, one file; anywhere else gets a pointer. Verify each claim against the source, not against another document.

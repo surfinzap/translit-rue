@@ -17,6 +17,8 @@ Rules live in `.claude/rules/`, one file per task. Read the ones that match what
 | Skill | Use it when |
 | --- | --- |
 | `translit-implement` | fixing a transliteration bug or adding a feature. Stops for the owner's pick before implementing, and stops before committing |
+| `translit-update-dependencies` | bumping npm packages: a green baseline, minor and patch bumps, the full verification, then majors one at a time. Stops before committing |
+| `translit-release-notes` | shaping the current version's CHANGELOG section before a release. Stops for the owner's pick on the triage and before committing |
 
 ## Gotchas
 

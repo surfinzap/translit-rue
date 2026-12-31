@@ -7,7 +7,7 @@
 3. **Prototype, then revert.** Try each option on the real code, run the examples and the suite, then revert. Show the results as one table: each input as a row, a column for today's output and one per option. Include words that must not change.
 4. **Implement only the option the owner picks.**
 5. **Tests:** a unit case and a case through `translit()`. See *Writing tests* below.
-6. **CHANGELOG:** a line in the current version under 🐛 Fixes, 💪 Improvements or 🔨 Maintenance, with the input, the old output and the new output.
+6. **CHANGELOG:** a line in the current version under 🐛 Fixes, 💪 Improvements or 🔨 Maintenance, with the input, the old output and the new output. This is raw material: before a release, `translit-release-notes` reshapes the section into short items.
 7. **README and types:** a change to the public API changes the JSDoc of `translit()`, `index.d.ts` and `README.md` together. A bug fix almost never touches them.
 8. **Verify** per `verification.md`.
 9. **Suggest a commit message:** one imperative line, e.g. `Fix repeated standalone jo transliteration`.
