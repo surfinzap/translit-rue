@@ -23,7 +23,8 @@ Whether a Rusyn word is spelled correctly is the owner's call. Do not invent wor
 | A rule that depends on the neighbouring letters, Latin → Cyrillic | a `map…()` function in `src/lat_to_cyr.js` |
 | The same, Cyrillic → Latin | a `map…()` function in `src/cyr_to_lat.js` |
 | Uppercase words | `src/upper_case.js` |
-| Apostrophes and lookalike letters in the input | `src/utils.js` |
+| Apostrophes in the input, how lookalike letters are repaired | `src/utils.js` |
+| A pair of lookalike letters | `homoglyphs` in `src/constants.js`; `homoglyphsToCyrillic` when the Latin letter is not in the Rusyn alphabet |
 | Letters that count as part of a word | `chars` in `src/constants.js` |
 
 A new `map…()` function runs only once it is listed in `transformations` in `applyTransformations()` of its file, and a new group in `mapping` only once it is listed in `mappingRules` there. Nothing reports a missing one. Check both directions: most rules have a counterpart.
@@ -41,6 +42,7 @@ Read it in `translit()` and in `applyTransformations()` of each direction. The i
 - `words` in `tests/fixtures.js` is the main word list, Latin → Cyrillic. Each word, and its uppercase form, runs through `translit()` in both directions and through every build, so an entry must survive the round trip. A word that converts in one direction only gets its own test in `tests/translit.test.js`.
 - `tests/transformations.test.js` tests one `map…()` function at a time. The expected output is halfway converted: only the letters that function changes.
 - `tests/utils.test.js` covers normalization.
+- `tests/constants.test.js` checks that `mapping` has only Latin keys and only Cyrillic values.
 - `tests/upper_case.test.js` covers uppercase words.
 - Add false positives: similar words the rule must leave alone.
 - Put the word in the test title, so a failure names it.

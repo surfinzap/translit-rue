@@ -21,7 +21,7 @@ n = {
 	latin: "aeiouyŷ",
 	cyrillicHard: "аеіоуиыї",
 	cyrillicSoft: "яєїёю"
-}, r = "a-záäčďéěíĺľňóôöőŕřšťúüűůýŷž", i = "абвгґдезіийклмнопрстуфъыьцчжшїщёєюях", a = r + i, o = a.toUpperCase(), s = {
+}, r = "a-záäčďéěëíĺľňóôöőŕřšťúüűůýŷž", i = "абвгґдезіийклмнопрстуфъыьцчжшїщёєюях", a = r + i, o = a.toUpperCase(), s = {
 	latinLowerCase: r,
 	cyrillicLowerCase: i,
 	lowerCase: a,
@@ -59,6 +59,10 @@ var u = {
 		x: "х",
 		Y: "У",
 		y: "у"
+	},
+	homoglyphsToCyrillic: {
+		Ë: "Ё",
+		ë: "ё"
 	},
 	singleChars: {
 		a: "а",
@@ -124,7 +128,7 @@ var u = {
 		je: "є",
 		Je: "Є",
 		"’o": "ё",
-		"’O": "Ë",
+		"’O": "Ё",
 		ji: "ї",
 		Ji: "Ї",
 		ch: "х",
@@ -471,8 +475,9 @@ function L(e, t) {
 	return e = function(e, t) {
 		let n = RegExp(`[${s.lowerCase}]+`, "giu"), r = RegExp(`[${s.latinLowerCase}]`, "giu"), i = RegExp(`[${s.cyrillicLowerCase}]`, "giu");
 		return e.replace(n, (e) => {
+			if (e in u.homoglyphsToCyrillic) return u.homoglyphsToCyrillic[e];
 			let n = (e.match(r) || []).length, a = (e.match(i) || []).length, o;
-			return t === "latCyr" ? o = a <= n ? "cyrLat" : "latCyr" : t === "cyrLat" && (o = a >= n ? "latCyr" : "cyrLat"), f(e, u.homoglyphs, o);
+			return t === "latCyr" ? o = a <= n ? "cyrLat" : "latCyr" : t === "cyrLat" && (o = a >= n ? "latCyr" : "cyrLat"), o === "latCyr" && (e = f(e, u.homoglyphsToCyrillic, "latCyr")), f(e, u.homoglyphs, o);
 		});
 	}(e, t), t === "latCyr" && (e = d(e)), e = function(e, t) {
 		let { applyTransformations: n } = t === "latCyr" ? p : S, r = (e) => n(e.toLowerCase()).toUpperCase(), i = "", a = 0;

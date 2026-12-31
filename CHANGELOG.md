@@ -10,6 +10,8 @@
 - Fixed `Ňe`, `Ňo` and `Ňu` producing a Latin `H` instead of a Cyrillic `Н` (e.g. `Ňej` gave `Гєй` instead of `Нєй`)
 - Fixed an accented letter being treated as the start of a new word (e.g. `čjovha` gave `чёвга` instead of `чйовга`)
 - Fixed a non-typographic apostrophe before a consonant not being recognized (e.g. `štos'ka` gave `штос'ка` instead of `штоська`, `ser'jozno` gave `сер'йозно` instead of `серьёзно`)
+- Fixed `’O` producing a Latin `Ë` instead of a Cyrillic `Ё`, and `Ё` after a consonant being left in Cyrillic, when the word is not all uppercase (e.g. `МижЁ` gave `MyžЁ` instead of `Myž’O`)
+- Fixed a Latin `ë` typed instead of a Cyrillic `ё` not being recognized in a Cyrillic word or standing alone (e.g. `Бранë` with a Latin `ë` gave `Branë` instead of `Braňo`, `Ë дома` with a Latin `Ë` gave `’O doma` instead of `Jo doma`)
 
 ### 🔨 Maintenance
 - Test the distributed ES, CJS and UMD builds, not only the source

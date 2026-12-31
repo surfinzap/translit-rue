@@ -144,6 +144,9 @@ describe("(c→l) Normalize homoglyphs:\n", () => {
     ["xpін", "хрін", "chrin", "skipStray"], // xp
     ["Yж", "Уж", "Už", "skipStray"], // Y
     ["yжытём", "ужытём", "užŷťom"], // y
+    ["Ëйканя", "Ёйканя", "Jojkaňa"], // Ë
+    ["Бранë", "Бранё", "Braňo"], // ë
+    ["Трëм", "Трём", "Tr’om"], // ë
   ];
 
   homoglyphsCyrLat = [
@@ -324,4 +327,43 @@ describe("(l→c) Normalize homoglyphs:\n", () => {
       });
     },
   );
+});
+
+// the escapes are a Latin “Ë” and “ë”
+describe("Standalone Latin ë is the Cyrillic word ё:\n", () => {
+  for (const [input, cyrillic, latin] of [
+    ["\u00cb", "Ё", "Jo"],
+    ["\u00eb", "ё", "jo"],
+    ["\u00cb дома", "Ё дома", "Jo doma"],
+    ["\u00eb дома", "ё дома", "jo doma"],
+    ["ДОМА \u00cb", "ДОМА Ё", "DOMA JO"],
+    ["\u00eb-\u00eb", "ё-ё", "jo-jo"],
+  ]) {
+    it(`${input} → ${cyrillic}, ${latin}`, () => {
+      expect(normalizeHomoglyphs(input, "latCyr")).toBe(cyrillic);
+      expect(normalizeHomoglyphs(input, "cyrLat")).toBe(cyrillic);
+      expect(translit(input, "latCyr")).toBe(cyrillic);
+      expect(translit(input, "cyrLat")).toBe(latin);
+    });
+  }
+
+  it("shouldn’t change a longer Latin word: Citro\u00ebn", () => {
+    expect(normalizeHomoglyphs("Citro\u00ebn", "latCyr")).toBe("Citro\u00ebn");
+    expect(normalizeHomoglyphs("Citro\u00ebn", "cyrLat")).toBe("Citro\u00ebn");
+    expect(translit("Citro\u00ebn", "cyrLat")).toBe("Citro\u00ebn");
+  });
+});
+
+// the stray letter is a Cyrillic “ё”; a Latin “ë” in its place would stay unconverted
+describe("(l→c) Cyrillic ё in a Latin word doesn’t become a Latin ë:\n", () => {
+  for (const [input, expected] of [
+    ["svo\u0451j", "своёй"],
+    ["SVO\u0401J", "СВОЁЙ"],
+  ]) {
+    it(`${input} → ${expected}`, () => {
+      expect(normalizeHomoglyphs(input, "latCyr")).toBe(input);
+      expect(normalizeHomoglyphs(input, "cyrLat")).toBe(input);
+      expect(translit(input, "latCyr")).toBe(expected);
+    });
+  }
 });

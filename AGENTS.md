@@ -24,7 +24,7 @@ Rules live in `.claude/rules/`, one file per task. Read the ones that match what
 
 These fail silently: nothing errors, the result is just wrong.
 
-- **Latin and Cyrillic lookalikes.** `а е і о с р х у` and `a e i o c p x y` look the same on screen. A word typed or copied with one wrong letter is a different word, and `normalizeHomoglyphs()` can hide the mistake in a full `translit()` run. Some tests mix the scripts on purpose; see `implementation.md` (*Mixed scripts*).
+- **Latin and Cyrillic lookalikes.** `а е і о с р х у ё` and `a e i o c p x y ë` look the same on screen. A word typed or copied with one wrong letter is a different word, and `normalizeHomoglyphs()` can hide the mistake in a full `translit()` run. Some tests mix the scripts on purpose; see `implementation.md` (*Mixed scripts*).
 - **`\b`, `\B` and `\w` know only ASCII letters.** To them `č`, `ž`, `ŷ` and every Cyrillic letter is a non-letter, so `\b` matches in the middle of a word. Do not use them in new regexes; `mapSingleJo()` in `src/lat_to_cyr.js` shows a boundary built from `chars.all`.
 - **`tests/dist.test.js` tests `dist/`, not `src/`.** Run `pnpm build` before `pnpm test`, or a stale build fails (or passes) for the wrong reason.
 - **The pre-commit hook builds from the working tree.** An unstaged edit in `src/` ends up in the committed `dist/`. When committing only a part of the changes in `src/`, check `git diff --cached dist/`.

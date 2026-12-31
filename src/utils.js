@@ -66,6 +66,12 @@ export function normalizeApostrophes(string) {
 
   Each word is unified to the script that most of its letters belong to, in both directions. The direction only decides a tie: the word is then taken as written in the source script (Latin for "latCyr", Cyrillic for "cyrLat").
 
+  Exception
+  A Latin “ë” becomes a Cyrillic “ё” in a Cyrillic word, but not the other way round, see mapping.homoglyphsToCyrillic. Standing alone it is always the Cyrillic word “ё”, because it cannot be a Latin one.
+
+  Counterexamples
+  Citroën (a foreign word in Latin keeps its “ë”)
+
   @param {string} text - latin, cyrillic or mixed text
   @param {string} direction - latCyr | cyrLat
   @returns {string} - text with per-word homoglyph fixes
@@ -76,6 +82,10 @@ export function normalizeHomoglyphs(text, direction) {
   const CYRILLIC_REGEX = new RegExp(`[${chars.cyrillicLowerCase}]`, "giu");
 
   return text.replace(LETTER_REGEX, (word) => {
+    if (word in mapping.homoglyphsToCyrillic) {
+      return mapping.homoglyphsToCyrillic[word];
+    }
+
     const latCount = (word.match(LATIN_REGEX) || []).length;
     const cyrCount = (word.match(CYRILLIC_REGEX) || []).length;
     let transformDirection;
@@ -84,6 +94,10 @@ export function normalizeHomoglyphs(text, direction) {
       transformDirection = cyrCount <= latCount ? "cyrLat" : "latCyr";
     } else if (direction === "cyrLat") {
       transformDirection = cyrCount >= latCount ? "latCyr" : "cyrLat";
+    }
+
+    if (transformDirection === "latCyr") {
+      word = applyTranslitRule(word, mapping.homoglyphsToCyrillic, "latCyr");
     }
 
     return applyTranslitRule(word, mapping.homoglyphs, transformDirection);

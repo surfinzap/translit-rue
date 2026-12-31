@@ -118,6 +118,24 @@ describe("No word boundary after an accented letter", () => {
   }
 });
 
+// made-up strings; the escapes show that the letter is Cyrillic, a Latin “Ë” looks the same
+describe("Capital ’O outside of an uppercase word", () => {
+  for (const [latin, cyrillic] of [
+    ["Myž’O", "Миж\u0401"],
+    ["k’Ok", "к\u0401к"],
+  ]) {
+    it(`${latin} ↔ ${cyrillic}`, () => {
+      expect(translit(latin, "latCyr")).toBe(cyrillic);
+      expect(translit(cyrillic, "cyrLat")).toBe(latin);
+    });
+  }
+
+  it("’O → Ё at the beginning of a word", () => {
+    expect(translit("’O", "latCyr")).toBe("\u0401");
+    expect(translit("’Obo", "latCyr")).toBe("\u0401бо");
+  });
+});
+
 describe("Unsupported direction", () => {
   it("throws instead of returning the text unchanged", () => {
     expect(() => translit("Korovkŷ", "latcyr")).toThrow(

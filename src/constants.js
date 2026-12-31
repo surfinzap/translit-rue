@@ -10,7 +10,7 @@ export const vowelsLowerCase = {
   cyrillicSoft: "яєїёю",
 };
 
-const latinLowerCase = "a-záäčďéěíĺľňóôöőŕřšťúüűůýŷž";
+const latinLowerCase = "a-záäčďéěëíĺľňóôöőŕřšťúüűůýŷž";
 const cyrillicLowerCase = "абвгґдезіийклмнопрстуфъыьцчжшїщёєюях";
 const lowerCaseChars = latinLowerCase + cyrillicLowerCase;
 const upperCaseChars = lowerCaseChars.toUpperCase();
@@ -69,6 +69,11 @@ export const mapping = {
     "x": "х",
     "Y": "У",
     "y": "у",
+  },
+  "homoglyphsToCyrillic": {
+    // One way only: the Rusyn Latin alphabet has no “ë”, so a Cyrillic “ё” in a Latin word must not become one
+    "Ë": "Ё",
+    "ë": "ё",
   },
   "singleChars": {
     "a": "а",
@@ -134,7 +139,7 @@ export const mapping = {
     "je": "є",
     "Je": "Є",
     "’o": "ё",
-    "’O": "Ë",
+    "’O": "Ё",
     "ji": "ї",
     "Ji": "Ї",
     "ch": "х",
