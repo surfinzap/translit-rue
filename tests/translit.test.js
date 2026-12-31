@@ -35,3 +35,51 @@ describe("Module tests:\n", () => {
     });
   });
 });
+
+describe("Repeated standalone jo", () => {
+  for (const [input, expected] of [
+    ["jo jo", "ё ё"],
+    ["JO JO", "Ё Ё"],
+    ["(jo) (jo)", "(ё) (ё)"],
+    ["jo joj jov jo", "ё ёй ёв ё"],
+    ["Jo Jo", "Ё Ё"],
+    ["jo,jo", "ё,ё"],
+    ["jo-jo-jo", "ё-ё-ё"],
+    ["jo\u00a0jo", "ё\u00a0ё"],
+  ]) {
+    it(`transliterates each standalone jo in ${input}`, () => {
+      expect(translit(input, "latCyr")).toBe(expected);
+    });
+  }
+});
+
+describe("Case of single-letter words survives Lat → Cyr → Lat", () => {
+  for (const [latin, cyrillic] of [
+    ["Jo Jo", "Ё Ё"],
+    ["Jo Jo Jo", "Ё Ё Ё"],
+    ["Jo Jo doma", "Ё Ё дома"],
+    ["Jo, Jo", "Ё, Ё"],
+    ["Jo-Jo", "Ё-Ё"],
+    ["Ja Ju Je Ji", "Я Ю Є Ї"],
+    ["O Jo Braňo", "О Ё Бранё"],
+    ["JO JO DOMA", "Ё Ё ДОМА"],
+    ["DOMA JO JO", "ДОМА Ё Ё"],
+    ["DOMA-JO-JO", "ДОМА-Ё-Ё"],
+  ]) {
+    it(`${latin} ↔ ${cyrillic}`, () => {
+      expect(translit(latin, "latCyr")).toBe(cyrillic);
+      expect(translit(cyrillic, "cyrLat")).toBe(latin);
+    });
+  }
+
+  it("keeps uppercase words with any apostrophe together", () => {
+    for (const apostrophe of "'’ʼ‘‛´`′") {
+      expect(translit(`JO C${apostrophe}ILŶJ`, "latCyr")).toBe("Ё ЦЇЛЫЙ");
+    }
+  });
+
+  it("falls back to title case when Cyrillic has only single letters", () => {
+    expect(translit("JO JO", "latCyr")).toBe("Ё Ё");
+    expect(translit("Ё Ё", "cyrLat")).toBe("Jo Jo");
+  });
+});

@@ -206,11 +206,11 @@ export function mapJojJovBeginningWord(string) {
 */
 export function mapSingleJo(string) {
   let pattern =
-    "(^|[^" + chars.all + "])" + "(jo)" + "([^" + chars.all + "]|$)";
+    "(^|[^" + chars.all + "])" + "(jo)" + "(?=[^" + chars.all + "]|$)";
   let re = new RegExp(pattern, "gi");
 
-  return string.replace(re, function ($0, $1, $2, $3) {
-    return $1 + applyTranslitRule($2, mapping.softVowels, "latCyr") + $3;
+  return string.replace(re, function ($0, $1, $2) {
+    return $1 + applyTranslitRule($2, mapping.softVowels, "latCyr");
   });
 }
 

@@ -386,3 +386,21 @@ describe("(c→l, unit) Ja, je, ji, jo, ju before a vowel:\n", () => {
     });
   });
 });
+
+describe("(l→c, unit) Standalone jo boundaries:\n", () => {
+  for (const [input, expected] of [
+    ["jo jo jo", "ё ё ё"],
+    ["jo,Jo", "ё,Ё"],
+    ["jo.", "ё."],
+    ["jo", "ё"],
+    ["jojo", "jojo"],
+    ["joj", "joj"],
+    ["jožk", "jožk"],
+    ["čjo joč", "čjo joč"],
+    ["a jo a", "a ё a"],
+  ]) {
+    it(`maps only complete standalone words in ${input}`, () => {
+      expect(latCyr.mapSingleJo(input)).toBe(expected);
+    });
+  }
+});

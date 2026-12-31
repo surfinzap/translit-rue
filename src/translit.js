@@ -1,4 +1,4 @@
-import { normalizeHomoglyphs } from "./utils.js";
+import { normalizeApostrophes, normalizeHomoglyphs } from "./utils.js";
 import { processUpperCase } from "./upper_case.js";
 import * as latCyr from "./lat_to_cyr.js";
 import * as cyrLat from "./cyr_to_lat.js";
@@ -18,6 +18,10 @@ export function translit(string, direction) {
     throw new Error(`Unsupported direction: ${direction}`);
   }
   string = normalizeHomoglyphs(string, direction);
+  if (direction === "latCyr") {
+    // uppercase words are recognized with the normalized apostrophe only
+    string = normalizeApostrophes(string);
+  }
   string = processUpperCase(string, direction);
 
   const transform =

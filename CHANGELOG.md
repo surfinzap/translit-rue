@@ -3,6 +3,10 @@
 ## 4.0.1 // TBD
 
 ### 🐛 Fixes
+- Fixed repeated standalone `jo` words being inconsistently transliterated when separated by a single character.
+- Fixed single-letter words being transliterated as uppercase without any uppercase word around (e.g. `Ё Ё дома` gave `JO JO doma` instead of `Jo Jo doma`), and not being transliterated as uppercase after a dash (e.g. `ДОМА-Ё` gave `DOMA-Jo` instead of `DOMA-JO`).
+- Fixed `Jo` after an uppercase word (e.g. `BRAŇO Jo` gave `БРАНЁ Йо` instead of `БРАНЁ Ё`).
+- Fixed uppercase words written with a non-typographic apostrophe (e.g. `C'ILŶJ` gave `Ц'ІЛЫЙ` or `ЦьІЛЫЙ` instead of `ЦЇЛЫЙ`).
 - Fixed `Ňe`, `Ňo` and `Ňu` producing a Latin `H` instead of a Cyrillic `Н` (e.g. `Ňej` gave `Гєй` instead of `Нєй`)
 
 

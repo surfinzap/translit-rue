@@ -353,6 +353,12 @@ describe("(unit) Uppercase tests:\n", () => {
     "„UPPERCASE G V V“": "„УППЕРЦАСЕ Ґ В В“",
     "UPPERCASE G V V:": "УППЕРЦАСЕ Ґ В В:",
     "UPPERCASE G V V;": "УППЕРЦАСЕ Ґ В В;",
+    "UPPERCASE-JO-JA": "УППЕРЦАСЕ-Ё-Я",
+    "UPPERCASE–JO–JA": "УППЕРЦАСЕ–Ё–Я",
+    "UPPERCASE—JO—JA": "УППЕРЦАСЕ—Ё—Я",
+
+    // Uppercase context reaches over any number of single letters
+    "JO JA JU UPPERCASE JO JA JU": "Ё Я Ю УППЕРЦАСЕ Ё Я Ю",
 
     "C’ilŷj": "C’ilŷj", //false positive
     "Цїлый": "Цїлый", //false positive
@@ -373,5 +379,44 @@ describe("(unit) Uppercase tests:\n", () => {
     it("Latin → Latin (no change):\n", () => {
       expect(processUpperCase(key, "cyrLat")).toBe(key);
     });
+  });
+});
+
+describe("(unit) Single capital letters without uppercase context:\n", () => {
+  for (const input of [
+    "Ё",
+    "Ё Ё",
+    "Ё Ё Ё",
+    "Ё-Ё",
+    "Ё Ё дома",
+    "дома Ё Ё",
+    "Ё Я Бранё",
+    "Ё, БРАНЁ", // punctuation ends the context
+    "БРАНЁ дома Ё", // so does a lowercase word
+    "‘Ё’", // an apostrophe is not a letter
+  ]) {
+    it(`leaves single letters for title case in ${input}`, () => {
+      const expected = input.replace("БРАНЁ", "BRAŇO");
+      expect(processUpperCase(input, "cyrLat")).toBe(expected);
+    });
+  }
+});
+
+describe("(unit) Uppercase segments in mixed-case words:\n", () => {
+  // processUpperCase leaves out a capital followed by a lowercase letter, because
+  // it may start a title case pair (Ch → Х, Ja → Я). The regular transliteration
+  // converts it afterwards, so the output of processUpperCase is only halfway done.
+  for (const [input, afterUpperCase, final] of [
+    ["NAChŷža", "НАChŷža", "НАХыжа"], // “Ch” stays together, not НАЦгыжа
+    ["miniJAČ", "miniЯЧ", "мініЯЧ"], // no lowercase letter follows, nothing is left out
+  ]) {
+    it(`keeps title case pairs together in ${input}`, () => {
+      expect(processUpperCase(input, "latCyr")).toBe(afterUpperCase);
+      expect(translit(input, "latCyr")).toBe(final);
+    });
+  }
+
+  it("doesn’t count an apostrophe as a second capital letter", () => {
+    expect(processUpperCase("C’Ilŷj", "latCyr")).toBe("C’Ilŷj");
   });
 });

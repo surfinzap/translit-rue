@@ -7,27 +7,34 @@
  *
  * Licensed under MIT (https://github.com/surfinzap/translit-rue/blob/main/LICENSE.txt)
  */
-//#region src/constants.js
-var e = {
+//#region \0rolldown/runtime.js
+var e = Object.defineProperty, t = (t, n) => {
+	let r = {};
+	for (var i in t) e(r, i, {
+		get: t[i],
+		enumerable: !0
+	});
+	return n || e(r, Symbol.toStringTag, { value: "Module" }), r;
+}, n = {
 	latin: "aeiouyŷ",
 	cyrillicHard: "аеіоуиыї",
 	cyrillicSoft: "яєїёю"
-}, t = "a-záäčďéěíĺľňóôöőŕřšťúüűůýŷž", n = "абвгґдезіийклмнопрстуфъыьцчжшїщёєюях", r = "a-záäčďéěíĺľňóôöőŕřšťúüűůýŷžабвгґдезіийклмнопрстуфъыьцчжшїщёєюях", i = {
-	latinLowerCase: t,
-	cyrillicLowerCase: n,
-	lowerCase: r,
-	upperCase: r.toUpperCase(),
+}, r = "a-záäčďéěíĺľňóôöőŕřšťúüűůýŷž", i = "абвгґдезіийклмнопрстуфъыьцчжшїщёєюях", a = "a-záäčďéěíĺľňóôöőŕřšťúüűůýŷžабвгґдезіийклмнопрстуфъыьцчжшїщёєюях", o = {
+	latinLowerCase: r,
+	cyrillicLowerCase: i,
+	lowerCase: a,
+	upperCase: a.toUpperCase(),
 	all: "a-záäčďéěíĺľňóôöőŕřšťúüűůýŷžабвгґдезіийклмнопрстуфъыьцчжшїщёєюяхA-ZÁÄČĎÉĚÍĹĽŇÓÔÖŐŔŘŠŤÚÜŰŮÝŶŽАБВГҐДЕЗІИЙКЛМНОПРСТУФЪЫЬЦЧЖШЇЩЁЄЮЯХ"
-}, a = {
+}, s = {
 	text: "текст",
 	taxi: "таксі",
 	jožk: "йожк"
-}, o = {};
-for (let [e, t] of Object.entries(a)) {
+}, c = {};
+for (let [e, t] of Object.entries(s)) {
 	let n = e.charAt(0).toUpperCase() + e.slice(1);
-	o[n] = t.charAt(0).toUpperCase() + t.slice(1);
+	c[n] = t.charAt(0).toUpperCase() + t.slice(1);
 }
-var s = {
+var l = {
 	homoglyphs: {
 		A: "А",
 		a: "а",
@@ -294,22 +301,22 @@ var s = {
 		jov: "ёв",
 		Jov: "Ёв"
 	},
-	exceptions: a,
-	exceptionsCapitalized: o
+	exceptions: s,
+	exceptionsCapitalized: c
 };
 //#endregion
 //#region src/utils.js
-function c(e) {
+function u(e) {
 	return e = e.replace(/* @__PURE__ */ RegExp("([csrzž])(['’ʼ‘‛´`′])([aeiou])", "gi"), "$1’$3"), e = e.replace(/* @__PURE__ */ RegExp("([csrzž])(['’ʼ‘‛´`′])(\\B)", "gi"), "$1’$3"), e = e.replace(/* @__PURE__ */ RegExp("(\\B)(['’ʼ‘‛´`′])([o])", "gi"), "$1’$3"), e;
 }
-function l(e, t) {
-	let n = RegExp(`[${i.lowerCase}]+`, "giu"), r = RegExp(`[${i.latinLowerCase}]`, "giu"), a = RegExp(`[${i.cyrillicLowerCase}]`, "giu");
+function d(e, t) {
+	let n = RegExp(`[${o.lowerCase}]+`, "giu"), r = RegExp(`[${o.latinLowerCase}]`, "giu"), i = RegExp(`[${o.cyrillicLowerCase}]`, "giu");
 	return e.replace(n, (e) => {
-		let n = (e.match(r) || []).length, i = (e.match(a) || []).length, o;
-		return t === "latCyr" ? o = i <= n ? "cyrLat" : "latCyr" : t === "cyrLat" && (o = i >= n ? "latCyr" : "cyrLat"), u(e, s.homoglyphs, o);
+		let n = (e.match(r) || []).length, a = (e.match(i) || []).length, o;
+		return t === "latCyr" ? o = a <= n ? "cyrLat" : "latCyr" : t === "cyrLat" && (o = a >= n ? "latCyr" : "cyrLat"), f(e, l.homoglyphs, o);
 	});
 }
-function u(e, t, n) {
+function f(e, t, n) {
 	if (n === "cyrLat") for (let n in t) {
 		let r = new RegExp(t[n], "g");
 		e = e.replace(r, n);
@@ -322,143 +329,163 @@ function u(e, t, n) {
 }
 //#endregion
 //#region src/lat_to_cyr.js
-function d(e) {
+var p = /* @__PURE__ */ t({
+	applyTransformations: () => x,
+	mapDtnlDoubled: () => m,
+	mapJojJovBeginningWord: () => y,
+	mapSingleJo: () => b,
+	mapSoftVowelAfterHardVowel: () => v,
+	mapSoftVowelAtWordStart: () => _,
+	mapSoftVowelsSequence: () => g,
+	mapSuperlative: () => h
+});
+function m(e) {
 	let t = /* @__PURE__ */ RegExp("(?<dtnl>[ďťňľ])(\\k<dtnl>)([aeiou])", "gi");
 	return e.replace(t, function(e, t, n, r) {
-		return u(t, s.dtnlDoubled, "latCyr") + n + r;
+		return f(t, l.dtnlDoubled, "latCyr") + n + r;
 	});
 }
-function f(t) {
-	let n = `(\\b)(naj)([${e.latin}])([${i.lowerCase}]+?)(šŷj|šoho|šomu|šim|šŷm|šŷ|šŷch|šŷma|ša|šoj|šij|šu|šov|še)`, r = new RegExp(n, "gi");
-	return t.replace(r, function(e, t, n, r, i, a) {
-		return t + u(n, s.singleChars, "latCyr") + r + i + a;
-	});
-}
-function p(e) {
-	let t = /* @__PURE__ */ RegExp("(\\b)((jo|ja|je|ji|ju){2,})", "gi");
-	return e.replace(t, function(e, t, n) {
-		return t + u(n, s.softVowels, "latCyr");
-	});
-}
-function m(e) {
-	let t = /* @__PURE__ */ RegExp("(\\b)(j)([aeiuyŷ])", "gi");
-	return e.replace(t, function(e, t, n, r) {
-		return t + u(n + r, s.softVowels, "latCyr");
-	});
-}
-function h(t) {
-	let n = "([" + e.latin + "])(ja|je|ji|jo|ju)", r = new RegExp(n, "gi");
-	return t.replace(r, function(e, t, n) {
-		return t + u(n, s.softVowels, "latCyr");
+function h(e) {
+	let t = `(\\b)(naj)([${n.latin}])([${o.lowerCase}]+?)(šŷj|šoho|šomu|šim|šŷm|šŷ|šŷch|šŷma|ša|šoj|šij|šu|šov|še)`, r = new RegExp(t, "gi");
+	return e.replace(r, function(e, t, n, r, i, a) {
+		return t + f(n, l.singleChars, "latCyr") + r + i + a;
 	});
 }
 function g(e) {
-	let t = /* @__PURE__ */ RegExp("(\\b)(joj|jov)", "gi");
+	let t = /* @__PURE__ */ RegExp("(\\b)((jo|ja|je|ji|ju){2,})", "gi");
 	return e.replace(t, function(e, t, n) {
-		return t + u(n, s.jojJov, "latCyr");
+		return t + f(n, l.softVowels, "latCyr");
 	});
 }
 function _(e) {
-	let t = "(^|[^" + i.all + "])(jo)([^" + i.all + "]|$)", n = new RegExp(t, "gi");
-	return e.replace(n, function(e, t, n, r) {
-		return t + u(n, s.softVowels, "latCyr") + r;
+	let t = /* @__PURE__ */ RegExp("(\\b)(j)([aeiuyŷ])", "gi");
+	return e.replace(t, function(e, t, n, r) {
+		return t + f(n + r, l.softVowels, "latCyr");
 	});
 }
 function v(e) {
+	let t = "([" + n.latin + "])(ja|je|ji|jo|ju)", r = new RegExp(t, "gi");
+	return e.replace(r, function(e, t, n) {
+		return t + f(n, l.softVowels, "latCyr");
+	});
+}
+function y(e) {
+	let t = /* @__PURE__ */ RegExp("(\\b)(joj|jov)", "gi");
+	return e.replace(t, function(e, t, n) {
+		return t + f(n, l.jojJov, "latCyr");
+	});
+}
+function b(e) {
+	let t = "(^|[^" + o.all + "])(jo)(?=[^" + o.all + "]|$)", n = new RegExp(t, "gi");
+	return e.replace(n, function(e, t, n) {
+		return t + f(n, l.softVowels, "latCyr");
+	});
+}
+function x(e) {
 	let t = [
-		c,
-		f,
-		p,
-		g,
-		_,
-		m,
+		u,
 		h,
-		d
+		g,
+		y,
+		b,
+		_,
+		v,
+		m
 	], n = [
-		s.exceptionsCapitalized,
-		s.exceptions,
-		s.dtnlVowel,
-		s.johoJomu,
-		s.hardConsonants,
-		s.dtnlAtWordEnd,
-		s.digraphs,
-		s.singleChars
+		l.exceptionsCapitalized,
+		l.exceptions,
+		l.dtnlVowel,
+		l.johoJomu,
+		l.hardConsonants,
+		l.dtnlAtWordEnd,
+		l.digraphs,
+		l.singleChars
 	];
-	return e = t.reduce((e, t) => t(e), e), e = n.reduce((e, t) => u(e, t, "latCyr"), e), e;
+	return e = t.reduce((e, t) => t(e), e), e = n.reduce((e, t) => f(e, t, "latCyr"), e), e;
 }
 //#endregion
 //#region src/cyr_to_lat.js
-function y(e) {
+var S = /* @__PURE__ */ t({
+	applyTransformations: () => D,
+	mapDtnlDoubled: () => C,
+	mapSoftVowelAfterHardVowel: () => E,
+	mapSoftVowelAtWordStart: () => T,
+	mapSoftVowelsSequence: () => w
+});
+function C(e) {
 	let t = /* @__PURE__ */ RegExp("(?<dtnl>[дтнл])(\\k<dtnl>)([яєїёю])", "gi");
 	return e.replace(t, function(e, t, n, r) {
-		return u(t, s.dtnlDoubled, "cyrLat") + n + r;
+		return f(t, l.dtnlDoubled, "cyrLat") + n + r;
 	});
 }
-function b(t) {
-	let n = "([^" + i.all + "]|^)(([" + e.cyrillicSoft + "]){2,})", r = new RegExp(n, "gi");
-	return t.replace(r, function(e, t, n) {
-		return t + u(n, s.softVowels, "cyrLat");
+function w(e) {
+	let t = "([^" + o.all + "]|^)(([" + n.cyrillicSoft + "]){2,})", r = new RegExp(t, "gi");
+	return e.replace(r, function(e, t, n) {
+		return t + f(n, l.softVowels, "cyrLat");
 	});
 }
-function x(t) {
-	let n = "([^" + i.all + "]|^)([" + e.cyrillicSoft + "])", r = new RegExp(n, "gi");
-	return t.replace(r, function(e, t, n) {
-		return t + u(n, s.softVowels, "cyrLat");
+function T(e) {
+	let t = "([^" + o.all + "]|^)([" + n.cyrillicSoft + "])", r = new RegExp(t, "gi");
+	return e.replace(r, function(e, t, n) {
+		return t + f(n, l.softVowels, "cyrLat");
 	});
 }
-function S(t) {
-	let n = "([" + e.cyrillicHard + "])([" + e.cyrillicSoft + "])", r = new RegExp(n, "gi");
-	return t.replace(r, function(e, t, n) {
-		return t + u(n, s.softVowels, "cyrLat");
+function E(e) {
+	let t = "([" + n.cyrillicHard + "])([" + n.cyrillicSoft + "])", r = new RegExp(t, "gi");
+	return e.replace(r, function(e, t, n) {
+		return t + f(n, l.softVowels, "cyrLat");
 	});
 }
-function C(e) {
+function D(e) {
 	let t = [
-		b,
-		x,
-		S,
-		y
+		w,
+		T,
+		E,
+		C
 	], n = [
-		s.exceptionsCapitalized,
-		s.exceptions,
-		s.dtnlVowel,
-		s.hardConsonants,
-		s.dtnlAtWordEnd,
-		s.digraphs,
-		s.singleChars
+		l.exceptionsCapitalized,
+		l.exceptions,
+		l.dtnlVowel,
+		l.hardConsonants,
+		l.dtnlAtWordEnd,
+		l.digraphs,
+		l.singleChars
 	];
-	return e = t.reduce((e, t) => t(e), e), e = n.reduce((e, t) => u(e, t, "cyrLat"), e), e;
+	return e = t.reduce((e, t) => t(e), e), e = n.reduce((e, t) => f(e, t, "cyrLat"), e), e;
 }
 //#endregion
 //#region src/upper_case.js
-function w(e, t) {
-	let n = "([" + i.upperCase + "’]{2,})([^" + i.lowerCase + "]|$)", r = new RegExp(n, "g");
-	e = e.replace(r, function(e, n, r) {
-		switch (t) {
-			case "latCyr": return v(n.toLowerCase()).toUpperCase() + r;
-			case "cyrLat": return C(n.toLowerCase()).toUpperCase() + r;
-		}
+var O = "[" + o.upperCase + "]", k = "[" + o.lowerCase + "]", A = RegExp("[" + o.all + "’]+", "g"), j = new RegExp(O, "g"), M = new RegExp(k), N = /^[-–—\s]$/, P = RegExp(O + "’?" + O + "[" + o.upperCase + "’]*(?!" + k + ")", "g");
+function F(e) {
+	return Array.from(e.matchAll(A), ({ 0: e, index: t }) => {
+		let n = (e.match(j) || []).length;
+		return {
+			text: e,
+			start: t,
+			end: t + e.length,
+			upperCaseCount: n,
+			isUpperCase: n > 0 && !M.test(e)
+		};
 	});
-	let a = "([^" + i.upperCase + "’]|^)([" + i.upperCase + "’])(?=[-–—\\s][" + i.upperCase + "][^" + i.lowerCase + "’])", o = new RegExp(a, "g");
-	e = e.replace(o, function(e, n, r) {
-		switch (t) {
-			case "latCyr": return n + v(r.toLowerCase()).toUpperCase();
-			case "cyrLat": return n + C(r.toLowerCase()).toUpperCase();
-		}
-	});
-	let s = "([" + i.upperCase + "’][\\s])([" + i.upperCase + "])([^" + i.upperCase + "]|$)", c = new RegExp(s, "g");
-	return e = e.replace(c, function(e, n, r, i) {
-		switch (t) {
-			case "latCyr": return n + v(r.toLowerCase()).toUpperCase() + i;
-			case "cyrLat": return n + C(r.toLowerCase()).toUpperCase() + i;
-		}
-	}), e;
+}
+function I(e, t) {
+	let n = [], r;
+	for (let i of t) r != null && r.isUpperCase && i.isUpperCase && N.test(e.slice(r.end, i.start)) ? n.at(-1).push(i) : n.push([i]), r = i;
+	return n;
+}
+function L(e, t) {
+	let { applyTransformations: n } = t === "latCyr" ? p : S, r = (e) => n(e.toLowerCase()).toUpperCase(), i = "", a = 0;
+	for (let t of I(e, F(e))) {
+		let n = t.some((e) => e.isUpperCase && e.upperCaseCount > 1);
+		for (let { text: o, start: s, end: c } of t) i += e.slice(a, s), i += n ? r(o) : o.replace(P, r), a = c;
+	}
+	return i + e.slice(a);
 }
 //#endregion
 //#region src/translit.js
-function T(e, t) {
+function R(e, t) {
 	if (t !== "latCyr" && t !== "cyrLat") throw Error(`Unsupported direction: ${t}`);
-	return e = l(e, t), e = w(e, t), (t === "latCyr" ? v : C)(e);
+	return e = d(e, t), t === "latCyr" && (e = u(e)), e = L(e, t), (t === "latCyr" ? x : D)(e);
 }
 //#endregion
-export { T as translit };
+export { R as translit };
