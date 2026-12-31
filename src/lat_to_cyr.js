@@ -57,6 +57,7 @@ export function mapDtnlDoubled(string) {
 
   Examples
   "najatraktivňišŷj" → "найатрактівнїшый"
+  "najostr’išŷj" → "найострїшый"
 
   Counterexamples
   "najidž" → "наїдж" (no superlative suffix)
@@ -73,7 +74,7 @@ export function mapSuperlative(string) {
     `(^|[^${chars.all}])` +
     `(naj)` +
     `([${vowelsLowerCase.latin}])` +
-    `([${chars.lowerCase}]+?)` +
+    `([${chars.lowerCase}’]+?)` +
     `(šŷj|šoho|šomu|šim|šŷm|šŷ|šŷch|šŷma|ša|šoj|šij|šu|šov|še)`,
     "gi"
   );

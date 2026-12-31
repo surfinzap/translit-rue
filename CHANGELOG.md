@@ -18,6 +18,7 @@
 - Fixed `ъ` before a soft vowel after `т`, `л`, `ц`, `с`, `р` in both directions (e.g. `interjekcija` gave `інтерєкція` instead of `інтеръєкція`, and `інтеръєкція` gave `interъjekcija` instead of `interjekcija`)
 - Fixed `ъ` being left in the Latin text in the older spelling with `ъ` after `б` before `я`, `є`, `ё`, `ю` (e.g. `объєкт` gave `obъjekt` instead of `objekt`)
 - Fixed `ё` after `я`, `є`, `ё`, `ю` inside a word (e.g. `коляёвый` gave `koľa’ovŷj` instead of `koľajovŷj`)
+- Fixed superlatives with `’` in the stem (e.g. `najostr’išŷj` gave `наёстрїшый` instead of `найострїшый`)
 
 ### 🔨 Maintenance
 - Test the distributed ES, CJS and UMD builds, not only the source

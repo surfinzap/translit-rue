@@ -298,11 +298,15 @@ export let words = {
   "najelegantňišŷj": "найелеґантнїшый",
   "najinteligentňišŷj": "найінтеліґентнїшый",
   "najužasňišŷj": "найужаснїшый",
+  "najostr’išŷj": "найострїшый",
+  "najostr’iše": "найострїше",
 
   "Najatraktivňišŷj": "Найатрактівнїшый",
   "Najelegantňišŷj": "Найелеґантнїшый",
   "Najinteligentňišŷj": "Найінтеліґентнїшый",
   "Najužasňišŷj": "Найужаснїшый",
+  "Najostr’išŷj": "Найострїшый",
+  "Najostr’iše": "Найострїше",
 
   // superlative inflection
   "najobľubleňišŷj": "найоблюбленїшый",

@@ -9,18 +9,24 @@ describe("(l→c, unit) Superlative transliteration:\n", () => {
     "najelegantňišŷj": "найelegantňišŷj",
     "najinteligentňišŷj": "найinteligentňišŷj",
     "najužasňišŷj": "найužasňišŷj",
+    "najostr’išŷj": "найostr’išŷj",
+    "najostr’iše": "найostr’iše",
 
     // Title Case
     "Najatraktivňišŷj": "Найatraktivňišŷj",
     "Najelegantňišŷj": "Найelegantňišŷj",
     "Najinteligentňišŷj": "Найinteligentňišŷj",
     "Najužasňišŷj": "Найužasňišŷj",
+    "Najostr’išŷj": "Найostr’išŷj",
+    "Najostr’iše": "Найostr’iše",
 
     // upper case
     "NAJATRAKTIVŇIŠŶJ": "НАЙATRAKTIVŇIŠŶJ",
     "NAJELEGANTŇIŠŶJ": "НАЙELEGANTŇIŠŶJ",
     "NAJINTELIGENTŇIŠŶJ": "НАЙINTELIGENTŇIŠŶJ",
     "NAJUŽASŇIŠŶJ": "НАЙUŽASŇIŠŶJ",
+    "NAJOSTR’IŠŶJ": "НАЙOSTR’IŠŶJ",
+    "NAJOSTR’IŠE": "НАЙOSTR’IŠE",
 
     // inflection
     "najobľubleňišŷj": "найobľubleňišŷj",

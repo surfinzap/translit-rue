@@ -420,7 +420,7 @@ function m(e) {
 	});
 }
 function h(e) {
-	let t = RegExp(`(^|[^${s.all}])(naj)([${n.latin}])([${s.lowerCase}]+?)(šŷj|šoho|šomu|šim|šŷm|šŷ|šŷch|šŷma|ša|šoj|šij|šu|šov|še)`, "gi");
+	let t = RegExp(`(^|[^${s.all}])(naj)([${n.latin}])([${s.lowerCase}’]+?)(šŷj|šoho|šomu|šim|šŷm|šŷ|šŷch|šŷma|ša|šoj|šij|šu|šov|še)`, "gi");
 	return e.replace(t, function(e, t, n, r, i, a) {
 		return t + f(n, u.singleChars, "latCyr") + r + i + a;
 	});
