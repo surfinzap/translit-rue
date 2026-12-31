@@ -9,6 +9,12 @@
 - Fixed uppercase words written with a non-typographic apostrophe (e.g. `C'ILŶJ` gave `Ц'ІЛЫЙ` or `ЦьІЛЫЙ` instead of `ЦЇЛЫЙ`).
 - Fixed `Ňe`, `Ňo` and `Ňu` producing a Latin `H` instead of a Cyrillic `Н` (e.g. `Ňej` gave `Гєй` instead of `Нєй`)
 
+### 🔨 Maintenance
+- Test the distributed ES, CJS and UMD builds, not only the source
+- Run the linter, the formatting check and the build in CI, and show the output of failed tests
+- Run the tests before each commit
+- Add instructions for AI agents
+
 
 
 ## 4.0.0 // 2026-08-07

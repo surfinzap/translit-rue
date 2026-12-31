@@ -14,27 +14,29 @@ import { applyTranslitRule } from "./utils.js";
   Examples
   oďďilena → оддїлена
   žyťťa → життя
-  raňňij → рaннїй
+  raňňij → раннїй
   ľľaty → лляти
 
   Counterexamples (unaccented dd, tt, nn, ll)
-  naddunajskŷj → наддунaйскый
+  naddunajskŷj → наддунайскый
   motto → мотто
-  Humenne → Гумeнне
-  Tallin → Тaллін
+  Humenne → Гуменне
+  Tallin → Таллін
 
   Counterexamples (combination of letters, e.g d–t)
-  odťikaty → одтїкaти
+  odťikaty → одтїкати
 
   @param {string} string - input text for mapping
   @returns {string} - where the first (д| т | н | л) of the group is transliterated to its latin accented equivalent
 */
 export function mapDtnlDoubled(string) {
-  let pattern =
-    "(?<dtnl>[дтнл])" + // <dtnl> is capturing group name
-    "(\\k<dtnl>)" + // match the same char as in previous match
-    "([яєїёю])";
-  let re = new RegExp(pattern, "gi");
+  // prettier-ignore
+  const re = new RegExp(
+    `(?<dtnl>[дтнл])` +
+    `(\\k<dtnl>)` +
+    `([яєїёю])`,
+    "gi"
+  );
 
   return string.replace(re, function ($0, $1, $2, $3) {
     return applyTranslitRule($1, mapping.dtnlDoubled, "cyrLat") + $2 + $3;
@@ -55,25 +57,23 @@ export function mapDtnlDoubled(string) {
   Counterexamples
   singles, e.g. joj
 
-  @param {string} string - latin text for mapping
-  @returns {string} - cyrillic text with mapped ja, je, ji, jo, ju
+  @param {string} string - cyrillic text for mapping
+  @returns {string} - latin text with mapped я, є, ї, ё, ю
 */
 export function mapSoftVowelsSequence(string) {
-  let pattern =
-    "([^" +
-    chars.all +
-    "]|^)" +
-    "(([" +
-    vowelsLowerCase.cyrillicSoft +
-    "]){2,})";
-  let re = new RegExp(pattern, "gi");
+  // prettier-ignore
+  const re = new RegExp(
+    `([^${chars.all}]|^)` +
+    `(([${vowelsLowerCase.cyrillicSoft}]){2,})`,
+    "gi"
+  );
 
   return string.replace(re, function ($0, $1, $2) {
     return $1 + applyTranslitRule($2, mapping.softVowels, "cyrLat");
   });
 }
 
-/*
+/**
   Transliterate я, є, ї, ё, ю at the beginning of the word
 
   Transliteration rules:
@@ -84,27 +84,30 @@ export function mapSoftVowelsSequence(string) {
   ju ↔ ю
 
   Examples
-  jabčanka ↔ ябчaнка
+  jabčanka ↔ ябчанка
   jedenastka ↔ єденастка
-  jidnaňa ↔ їднaня
-  joho ↔ ёгo
+  jidnaňa ↔ їднаня
+  joho ↔ ёго
   o-jo-joj ↔ о-ё-ёй
-  jubilant ↔ юбілaнт
+  jubilant ↔ юбілант
     
   Counterexamples
   jedenadc’atŷj ↔ єденадцятый (ja in the middle)
   každopadňi ↔ каждопаднї
-  zrivňovaty ↔ зрiвнёвати
-  čeľustnŷj ↔ чeлюстный
+  zrivňovaty ↔ зрівнёвати
+  čeľustnŷj ↔ челюстный
 
   @param {string} string - cyrillic text for mapping
   @returns {string} - latin text with mapped я, є, ї, ё, ю
 
 */
 export function mapSoftVowelAtWordStart(string) {
-  let pattern =
-    "([^" + chars.all + "]|^)" + "([" + vowelsLowerCase.cyrillicSoft + "])";
-  let re = new RegExp(pattern, "gi");
+  // prettier-ignore
+  const re = new RegExp(
+    `([^${chars.all}]|^)` +
+    `([${vowelsLowerCase.cyrillicSoft}])`,
+    "gi"
+  );
 
   return string.replace(re, function ($0, $1, $2) {
     return $1 + applyTranslitRule($2, mapping.softVowels, "cyrLat");
@@ -112,29 +115,27 @@ export function mapSoftVowelAtWordStart(string) {
 }
 
 /**
-  Transliterate я, є, ї, ё, ю before a vowel (а, е, і, о, у, и, ы)
+  Transliterate я, є, ї, ё, ю after a vowel (а, е, і, о, у, и, ы, ї)
 
   Examples
-  bajusatŷj	↔ баюсaтый
-  akciji ↔ aкції
-  čornyjova ↔ чорниёвa
+  bajusatŷj	↔ баюсатый
+  akciji ↔ акції
+  čornyjova ↔ чорниёва
   oklejuju ↔ оклеюю
   svojoj ↔ своёй
-  šŷje ↔ šŷje
-  ujidaty ↔ уїдaти
+  šŷje ↔ шыє
+  ujidaty ↔ уїдати
 
-  @param {string} string - latin text for mapping
-  @returns {string} - cyrillic text with mapped я, є, ї, ё, ю
+  @param {string} string - cyrillic text for mapping
+  @returns {string} - latin text with mapped я, є, ї, ё, ю
 */
 export function mapSoftVowelAfterHardVowel(string) {
-  let pattern =
-    "([" +
-    vowelsLowerCase.cyrillicHard +
-    "])" +
-    "([" +
-    vowelsLowerCase.cyrillicSoft +
-    "])";
-  let re = new RegExp(pattern, "gi");
+  // prettier-ignore
+  const re = new RegExp(
+    `([${vowelsLowerCase.cyrillicHard}])` +
+    `([${vowelsLowerCase.cyrillicSoft}])`,
+    "gi"
+  );
 
   return string.replace(re, function ($0, $1, $2) {
     return $1 + applyTranslitRule($2, mapping.softVowels, "cyrLat");

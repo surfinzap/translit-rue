@@ -12,10 +12,11 @@
   "scripts": {
     "build": "vite build",
     "test": "vitest run",
-    "test:dev": "vitest",
+    "test:dev": "vitest --exclude tests/dist.test.js",
     "lint": "eslint src/ tests/",
     "lint:fix": "eslint src/ tests/ --fix",
     "format": "prettier --write src/ tests/",
+    "format:check": "prettier --check --end-of-line auto src/ tests/",
     "prepare": "husky"
   },
   "lint-staged": {

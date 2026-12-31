@@ -13,22 +13,22 @@ describe("Module tests:\n", () => {
   };
 
   Object.keys(testCase).forEach((key) => {
-    it("Lat → Cyr:\n", () => {
+    it(`Lat → Cyr: ${key}`, () => {
       expect(translit(key, "latCyr")).toBe(testCase[key]);
     });
-    it("Lat → Lat (no change):\n", () => {
+    it(`Lat → Lat (no change): ${key}`, () => {
       expect(translit(key, "cyrLat")).toBe(key);
     });
-    it("Lat → Cyr → Lat (no change):\n", () => {
+    it(`Lat → Cyr → Lat (no change): ${key}`, () => {
       expect(translit(translit(key, "latCyr"), "cyrLat")).toBe(key);
     });
-    it("Cyr → Lat:\n", () => {
+    it(`Cyr → Lat: ${testCase[key]}`, () => {
       expect(translit(testCase[key], "cyrLat")).toBe(key);
     });
-    it("Cyr → Cyr (no change):\n", () => {
+    it(`Cyr → Cyr (no change): ${testCase[key]}`, () => {
       expect(translit(testCase[key], "latCyr")).toBe(testCase[key]);
     });
-    it("Cyr → Lat → Cyr (no change):\n", () => {
+    it(`Cyr → Lat → Cyr (no change): ${testCase[key]}`, () => {
       expect(translit(translit(testCase[key], "cyrLat"), "latCyr")).toBe(
         testCase[key],
       );
@@ -81,5 +81,14 @@ describe("Case of single-letter words survives Lat → Cyr → Lat", () => {
   it("falls back to title case when Cyrillic has only single letters", () => {
     expect(translit("JO JO", "latCyr")).toBe("Ё Ё");
     expect(translit("Ё Ё", "cyrLat")).toBe("Jo Jo");
+  });
+});
+
+describe("Unsupported direction", () => {
+  it("throws instead of returning the text unchanged", () => {
+    expect(() => translit("Korovkŷ", "latcyr")).toThrow(
+      "Unsupported direction: latcyr",
+    );
+    expect(() => translit("Korovkŷ")).toThrow("Unsupported direction");
   });
 });

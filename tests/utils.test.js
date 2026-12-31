@@ -76,7 +76,7 @@ describe("(unit) Normalize apostrophes:\n", () => {
   };
 
   Object.keys(expectedUseCases).forEach((key) => {
-    it("should change the apostrophe:\n", () => {
+    it(`should change the apostrophe: ${key}`, () => {
       expect(normalizeApostrophes(key)).toBe(expectedUseCases[key]);
     });
   });
@@ -106,7 +106,7 @@ describe("(unit) Normalize apostrophes:\n", () => {
   };
 
   Object.keys(falsePositives).forEach((key) => {
-    it("shouldn’t change the apostrophe:\n", () => {
+    it(`shouldn’t change the apostrophe: ${key}`, () => {
       expect(normalizeApostrophes(key)).toBe(falsePositives[key]);
     });
   });
@@ -147,28 +147,28 @@ describe("(c→l) Normalize homoglyphs:\n", () => {
   homoglyphsCyrLat.forEach(
     ([input, expectedCyrillic, expectedLatin, exception]) => {
       if (exception == undefined) {
-        it("(cyr → cyr) should consolidate stray Latin characters:\n", () => {
+        it(`(cyr → cyr) should consolidate stray Latin characters: ${input}`, () => {
           expect(normalizeHomoglyphs(input, "latCyr")).toBe(expectedCyrillic);
         });
 
-        it("(cyr → cyr → cyr) should consolidate stray Latin characters:\n", () => {
+        it(`(cyr → cyr → cyr) should consolidate stray Latin characters: ${input}`, () => {
           expect(
             normalizeHomoglyphs(normalizeHomoglyphs(input, "latCyr"), "latCyr"),
           ).toBe(expectedCyrillic);
         });
 
-        it("(cyr → cyr) (module) should consolidate stray Latin characters:\n", () => {
+        it(`(cyr → cyr) (module) should consolidate stray Latin characters: ${input}`, () => {
           expect(translit(input, "latCyr")).toBe(expectedCyrillic);
         });
       }
 
-      it("(lat → lat) shouldn’t change Latin words:\n", () => {
+      it(`(lat → lat) shouldn’t change Latin words: ${expectedLatin}`, () => {
         expect(normalizeHomoglyphs(expectedLatin, "cyrLat")).toBe(
           expectedLatin,
         );
       });
 
-      it("(lat → lat → lat) shouldn’t change Latin words:\n", () => {
+      it(`(lat → lat → lat) shouldn’t change Latin words: ${expectedLatin}`, () => {
         expect(
           normalizeHomoglyphs(
             normalizeHomoglyphs(expectedLatin, "cyrLat"),
@@ -177,13 +177,13 @@ describe("(c→l) Normalize homoglyphs:\n", () => {
         ).toBe(expectedLatin);
       });
 
-      it("(cyr → cyr) shouldn’t change Cyrillic words:\n", () => {
+      it(`(cyr → cyr) shouldn’t change Cyrillic words: ${expectedCyrillic}`, () => {
         expect(normalizeHomoglyphs(expectedCyrillic, "latCyr")).toBe(
           expectedCyrillic,
         );
       });
 
-      it("(cyr → cyr → cyr) shouldn’t change Cyrillic words:\n", () => {
+      it(`(cyr → cyr → cyr) shouldn’t change Cyrillic words: ${expectedCyrillic}`, () => {
         expect(
           normalizeHomoglyphs(
             normalizeHomoglyphs(expectedCyrillic, "latCyr"),
@@ -192,7 +192,7 @@ describe("(c→l) Normalize homoglyphs:\n", () => {
         ).toBe(expectedCyrillic);
       });
 
-      it("(cyr → lat → cyr) shouldn’t change Cyrillic words:\n", () => {
+      it(`(cyr → lat → cyr) shouldn’t change Cyrillic words: ${expectedCyrillic}`, () => {
         expect(
           normalizeHomoglyphs(
             normalizeHomoglyphs(expectedCyrillic, "cyrLat"),
@@ -201,7 +201,7 @@ describe("(c→l) Normalize homoglyphs:\n", () => {
         ).toBe(expectedCyrillic);
       });
 
-      it("(lat → cyr → lat) shouldn’t change Latin words:\n", () => {
+      it(`(lat → cyr → lat) shouldn’t change Latin words: ${expectedLatin}`, () => {
         expect(
           normalizeHomoglyphs(
             normalizeHomoglyphs(expectedLatin, "latCyr"),
@@ -210,7 +210,7 @@ describe("(c→l) Normalize homoglyphs:\n", () => {
         ).toBe(expectedLatin);
       });
 
-      it("(cyr → lat) (module) should convert to Latin correctly:\n", () => {
+      it(`(cyr → lat) (module) should convert to Latin correctly: ${input}`, () => {
         expect(translit(input, "cyrLat")).toBe(expectedLatin);
       });
     },
@@ -249,24 +249,24 @@ describe("(l→c) Normalize homoglyphs:\n", () => {
   homoglyphsLatCyr.forEach(
     ([input, expectedLatin, expectedCyrillic, exception]) => {
       if (exception == undefined) {
-        it("(lat → lat) should consolidate stray Cyrillic characters:\n", () => {
+        it(`(lat → lat) should consolidate stray Cyrillic characters: ${input}`, () => {
           expect(normalizeHomoglyphs(input, "cyrLat")).toBe(expectedLatin);
         });
 
-        it("(lat → lat → lat) should consolidate stray Cyrillic characters:\n", () => {
+        it(`(lat → lat → lat) should consolidate stray Cyrillic characters: ${input}`, () => {
           expect(
             normalizeHomoglyphs(normalizeHomoglyphs(input, "cyrLat"), "cyrLat"),
           ).toBe(expectedLatin);
         });
       }
 
-      it("(cyr → cyr) shouldn’t change Cyrillic words:\n", () => {
+      it(`(cyr → cyr) shouldn’t change Cyrillic words: ${expectedCyrillic}`, () => {
         expect(normalizeHomoglyphs(expectedCyrillic, "latCyr")).toBe(
           expectedCyrillic,
         );
       });
 
-      it("(cyr → cyr → cyr) shouldn’t change Cyrillic words:\n", () => {
+      it(`(cyr → cyr → cyr) shouldn’t change Cyrillic words: ${expectedCyrillic}`, () => {
         expect(
           normalizeHomoglyphs(
             normalizeHomoglyphs(expectedCyrillic, "latCyr"),
@@ -275,13 +275,13 @@ describe("(l→c) Normalize homoglyphs:\n", () => {
         ).toBe(expectedCyrillic);
       });
 
-      it("(lat → lat) shouldn’t change Latin words:\n", () => {
+      it(`(lat → lat) shouldn’t change Latin words: ${expectedLatin}`, () => {
         expect(normalizeHomoglyphs(expectedLatin, "cyrLat")).toBe(
           expectedLatin,
         );
       });
 
-      it("(lat → lat → lat) shouldn’t change Latin words:\n", () => {
+      it(`(lat → lat → lat) shouldn’t change Latin words: ${expectedLatin}`, () => {
         expect(
           normalizeHomoglyphs(
             normalizeHomoglyphs(expectedLatin, "cyrLat"),
@@ -290,7 +290,7 @@ describe("(l→c) Normalize homoglyphs:\n", () => {
         ).toBe(expectedLatin);
       });
 
-      it("(lat → cyr → lat) shouldn’t change Latin words:\n", () => {
+      it(`(lat → cyr → lat) shouldn’t change Latin words: ${expectedLatin}`, () => {
         expect(
           normalizeHomoglyphs(
             normalizeHomoglyphs(expectedLatin, "latCyr"),
@@ -299,7 +299,7 @@ describe("(l→c) Normalize homoglyphs:\n", () => {
         ).toBe(expectedLatin);
       });
 
-      it("(cyr → lat → cyr) shouldn’t change Cyrillic words:\n", () => {
+      it(`(cyr → lat → cyr) shouldn’t change Cyrillic words: ${expectedCyrillic}`, () => {
         expect(
           normalizeHomoglyphs(
             normalizeHomoglyphs(expectedCyrillic, "cyrLat"),
@@ -308,11 +308,11 @@ describe("(l→c) Normalize homoglyphs:\n", () => {
         ).toBe(expectedCyrillic);
       });
 
-      it("(lat → cyr) (module) should convert to Cyrillic correctly:\n", () => {
+      it(`(lat → cyr) (module) should convert to Cyrillic correctly: ${input}`, () => {
         expect(translit(input, "latCyr")).toBe(expectedCyrillic);
       });
 
-      it("(lat → lat) (module) should consolidate stray Cyrillic characters:\n", () => {
+      it(`(lat → lat) (module) should consolidate stray Cyrillic characters: ${input}`, () => {
         expect(translit(input, "cyrLat")).toBe(expectedLatin);
       });
     },
@@ -367,16 +367,16 @@ describe("(unit) Uppercase tests:\n", () => {
   };
 
   Object.keys(testCase).forEach((key) => {
-    it("Latin → Cyrillic:\n", () => {
+    it(`Latin → Cyrillic: ${key}`, () => {
       expect(processUpperCase(key, "latCyr")).toBe(testCase[key]);
     });
-    it("Cyrillic → Cyrillic:\n", () => {
+    it(`Cyrillic → Cyrillic: ${testCase[key]}`, () => {
       expect(processUpperCase(testCase[key], "latCyr")).toBe(testCase[key]);
     });
-    it("Cyrillic → Latin:\n", () => {
+    it(`Cyrillic → Latin: ${testCase[key]}`, () => {
       expect(processUpperCase(testCase[key], "cyrLat")).toBe(key);
     });
-    it("Latin → Latin (no change):\n", () => {
+    it(`Latin → Latin (no change): ${key}`, () => {
       expect(processUpperCase(key, "cyrLat")).toBe(key);
     });
   });

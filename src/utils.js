@@ -26,19 +26,37 @@ export function normalizeApostrophes(string) {
 
   // match hard consonants
   string = string.replace(
-    new RegExp("([csrzž])" + "([" + accentChars + "])" + "([aeiou])", "gi"),
+    // prettier-ignore
+    new RegExp(
+      `([csrzž])` +
+      `([${accentChars}])` +
+      `([aeiou])`,
+      "gi"
+    ),
     "$1’$3",
   );
 
   // match ending accents
   string = string.replace(
-    new RegExp("([csrzž])" + "([" + accentChars + "])" + "(\\B)", "gi"),
+    // prettier-ignore
+    new RegExp(
+      `([csrzž])` +
+      `([${accentChars}])` +
+      `(\\B)`,
+      "gi"
+    ),
     "$1’$3",
   );
 
   // match starting accents
   string = string.replace(
-    new RegExp("(\\B)" + "([" + accentChars + "])" + "([o])", "gi"),
+    // prettier-ignore
+    new RegExp(
+      `(\\B)` +
+      `([${accentChars}])` +
+      `([o])`,
+      "gi"
+    ),
     "$1’$3",
   );
 

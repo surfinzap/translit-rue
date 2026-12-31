@@ -307,7 +307,8 @@ var l = {
 //#endregion
 //#region src/utils.js
 function u(e) {
-	return e = e.replace(/* @__PURE__ */ RegExp("([csrzž])(['’ʼ‘‛´`′])([aeiou])", "gi"), "$1’$3"), e = e.replace(/* @__PURE__ */ RegExp("([csrzž])(['’ʼ‘‛´`′])(\\B)", "gi"), "$1’$3"), e = e.replace(/* @__PURE__ */ RegExp("(\\B)(['’ʼ‘‛´`′])([o])", "gi"), "$1’$3"), e;
+	let t = "'’ʼ‘‛´`′";
+	return e = e.replace(RegExp(`([csrzž])([${t}])([aeiou])`, "gi"), "$1’$3"), e = e.replace(RegExp(`([csrzž])([${t}])(\\B)`, "gi"), "$1’$3"), e = e.replace(RegExp(`(\\B)([${t}])([o])`, "gi"), "$1’$3"), e;
 }
 function d(e, t) {
 	let n = RegExp(`[${o.lowerCase}]+`, "giu"), r = RegExp(`[${o.latinLowerCase}]`, "giu"), i = RegExp(`[${o.cyrillicLowerCase}]`, "giu");
@@ -346,8 +347,8 @@ function m(e) {
 	});
 }
 function h(e) {
-	let t = `(\\b)(naj)([${n.latin}])([${o.lowerCase}]+?)(šŷj|šoho|šomu|šim|šŷm|šŷ|šŷch|šŷma|ša|šoj|šij|šu|šov|še)`, r = new RegExp(t, "gi");
-	return e.replace(r, function(e, t, n, r, i, a) {
+	let t = RegExp(`(\\b)(naj)([${n.latin}])([${o.lowerCase}]+?)(šŷj|šoho|šomu|šim|šŷm|šŷ|šŷch|šŷma|ša|šoj|šij|šu|šov|še)`, "gi");
+	return e.replace(t, function(e, t, n, r, i, a) {
 		return t + f(n, l.singleChars, "latCyr") + r + i + a;
 	});
 }
@@ -364,8 +365,8 @@ function _(e) {
 	});
 }
 function v(e) {
-	let t = "([" + n.latin + "])(ja|je|ji|jo|ju)", r = new RegExp(t, "gi");
-	return e.replace(r, function(e, t, n) {
+	let t = RegExp(`([${n.latin}])(ja|je|ji|jo|ju)`, "gi");
+	return e.replace(t, function(e, t, n) {
 		return t + f(n, l.softVowels, "latCyr");
 	});
 }
@@ -376,8 +377,8 @@ function y(e) {
 	});
 }
 function b(e) {
-	let t = "(^|[^" + o.all + "])(jo)(?=[^" + o.all + "]|$)", n = new RegExp(t, "gi");
-	return e.replace(n, function(e, t, n) {
+	let t = RegExp(`(^|[^${o.all}])(jo)(?=[^${o.all}]|$)`, "gi");
+	return e.replace(t, function(e, t, n) {
 		return t + f(n, l.softVowels, "latCyr");
 	});
 }
@@ -419,20 +420,20 @@ function C(e) {
 	});
 }
 function w(e) {
-	let t = "([^" + o.all + "]|^)(([" + n.cyrillicSoft + "]){2,})", r = new RegExp(t, "gi");
-	return e.replace(r, function(e, t, n) {
+	let t = RegExp(`([^${o.all}]|^)(([${n.cyrillicSoft}]){2,})`, "gi");
+	return e.replace(t, function(e, t, n) {
 		return t + f(n, l.softVowels, "cyrLat");
 	});
 }
 function T(e) {
-	let t = "([^" + o.all + "]|^)([" + n.cyrillicSoft + "])", r = new RegExp(t, "gi");
-	return e.replace(r, function(e, t, n) {
+	let t = RegExp(`([^${o.all}]|^)([${n.cyrillicSoft}])`, "gi");
+	return e.replace(t, function(e, t, n) {
 		return t + f(n, l.softVowels, "cyrLat");
 	});
 }
 function E(e) {
-	let t = "([" + n.cyrillicHard + "])([" + n.cyrillicSoft + "])", r = new RegExp(t, "gi");
-	return e.replace(r, function(e, t, n) {
+	let t = RegExp(`([${n.cyrillicHard}])([${n.cyrillicSoft}])`, "gi");
+	return e.replace(t, function(e, t, n) {
 		return t + f(n, l.softVowels, "cyrLat");
 	});
 }
@@ -455,7 +456,7 @@ function D(e) {
 }
 //#endregion
 //#region src/upper_case.js
-var O = "[" + o.upperCase + "]", k = "[" + o.lowerCase + "]", A = RegExp("[" + o.all + "’]+", "g"), j = new RegExp(O, "g"), M = new RegExp(k), N = /^[-–—\s]$/, P = RegExp(O + "’?" + O + "[" + o.upperCase + "’]*(?!" + k + ")", "g");
+var O = `[${o.upperCase}]`, k = `[${o.lowerCase}]`, A = RegExp(`[${o.all}’]+`, "g"), j = new RegExp(O, "g"), M = new RegExp(k), N = /^[-–—\s]$/, P = RegExp(`${O}’?${O}[${o.upperCase}’]*(?!${k})`, "g");
 function F(e) {
 	return Array.from(e.matchAll(A), ({ 0: e, index: t }) => {
 		let n = (e.match(j) || []).length;

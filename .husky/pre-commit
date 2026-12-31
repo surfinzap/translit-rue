@@ -4,5 +4,8 @@ pnpm lint-staged
 # run build
 pnpm build
 
+# test the source and the fresh build
+pnpm test
+
 # Add dist folder to the commit
 git add dist/

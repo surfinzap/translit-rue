@@ -62,7 +62,7 @@ If you like Translit, [buy me a coffee](https://ko-fi.com/branosandala) to keep 
 
 
 ## License
-Licensed under MIT license. (See [LICENCE.TXT](//github.com/surfinzap/translit/blob/master/LICENSE.txt).)
+Licensed under MIT license. (See [LICENSE.txt](https://github.com/surfinzap/translit-rue/blob/main/LICENSE.txt).)
 
 
 ## Special thanks

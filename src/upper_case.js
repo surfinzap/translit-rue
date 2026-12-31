@@ -2,10 +2,10 @@ import { chars } from "./constants.js";
 import * as latCyr from "./lat_to_cyr.js";
 import * as cyrLat from "./cyr_to_lat.js";
 
-const UPPER = "[" + chars.upperCase + "]";
-const LOWER = "[" + chars.lowerCase + "]";
+const UPPER = `[${chars.upperCase}]`;
+const LOWER = `[${chars.lowerCase}]`;
 
-const wordRegex = new RegExp("[" + chars.all + "’]+", "g");
+const wordRegex = new RegExp(`[${chars.all}’]+`, "g");
 const upperCaseLetterRegex = new RegExp(UPPER, "g");
 const lowerCaseLetterRegex = new RegExp(LOWER);
 
@@ -14,9 +14,12 @@ const connectorRegex = /^[-–—\s]$/;
 
 // two or more uppercase letters inside of a mixed-case word, e.g. “JAČ” in “JAČko”;
 // the last uppercase letter before a lowercase one belongs to the lowercase part
+// prettier-ignore
 const upperCaseSegmentRegex = new RegExp(
-  UPPER + "’?" + UPPER + "[" + chars.upperCase + "’]*" + "(?!" + LOWER + ")",
-  "g",
+  `${UPPER}’?${UPPER}` +
+  `[${chars.upperCase}’]*` +
+  `(?!${LOWER})`,
+  "g"
 );
 
 /**
