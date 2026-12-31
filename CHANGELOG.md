@@ -13,6 +13,7 @@
 - Fixed `’O` producing a Latin `Ë` instead of a Cyrillic `Ё`, and `Ё` after a consonant being left in Cyrillic, when the word is not all uppercase (e.g. `МижЁ` gave `MyžЁ` instead of `Myž’O`)
 - Fixed a Latin `ë` typed instead of a Cyrillic `ё` not being recognized in a Cyrillic word or standing alone (e.g. `Бранë` with a Latin `ë` gave `Branë` instead of `Braňo`, `Ë дома` with a Latin `Ë` gave `’O doma` instead of `Jo doma`)
 - Fixed `jo` ↔ `ё` after `b`, `p`, `v`, `m`, `f` (e.g. `bjo` gave `бйо` instead of `бё`, and `бё` gave `b’o` instead of `bjo`)
+- Fixed `’e` ↔ `є` after `c`, `s`, `r`, `z`, `ž` (e.g. `pes’e` gave `песье` instead of `песє`, and `песє` gave `pesje` instead of `pes’e`)
 
 ### 🔨 Maintenance
 - Test the distributed ES, CJS and UMD builds, not only the source

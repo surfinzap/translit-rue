@@ -97,6 +97,15 @@ export let words = {
   "Myž’a": "Мижя",
   "Myž’u": "Мижю",
 
+  // s, z, r + ’e
+  "pes’e": "песє",
+  "Pes’e": "Песє",
+  "kiz’e": "кізє",
+  "Dr’enic’a": "Дрєніця",
+  // false positive: “ьє” is ’je
+  "kar’jera": "карьєра",
+  "monpans’je": "монпансьє",
+
   // Ja, je, ji, ju at the beginning of the word:
 
   "jabčanka jabčanka": "ябчанка ябчанка",

@@ -143,6 +143,32 @@ describe("jo after b, p, v, m, f", () => {
   });
 });
 
+describe("’e after c, s, r, z, ž", () => {
+  // single syllables, because not every pair has an example word
+  for (const [latin, cyrillic] of [
+    ["c’e", "цє"],
+    ["s’e", "сє"],
+    ["r’e", "рє"],
+    ["z’e", "зє"],
+    ["ž’e", "жє"],
+    ["dz’e", "дзє"],
+    ["C’e", "Цє"],
+    ["S’e", "Сє"],
+    ["R’e", "Рє"],
+    ["Z’e", "Зє"],
+    ["Ž’e", "Жє"],
+  ]) {
+    it(`${latin} ↔ ${cyrillic}`, () => {
+      expect(translit(latin, "latCyr")).toBe(cyrillic);
+      expect(translit(cyrillic, "cyrLat")).toBe(latin);
+    });
+  }
+
+  it("pes'e → песє with a non-typographic apostrophe", () => {
+    expect(translit("pes'e", "latCyr")).toBe("песє");
+  });
+});
+
 // made-up strings; the escapes show that the letter is Cyrillic, a Latin “Ë” looks the same
 describe("Capital ’O outside of an uppercase word", () => {
   for (const [latin, cyrillic] of [
