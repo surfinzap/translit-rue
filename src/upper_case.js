@@ -2,81 +2,111 @@ import { chars } from "./constants.js";
 import * as latCyr from "./lat_to_cyr.js";
 import * as cyrLat from "./cyr_to_lat.js";
 
-/**
-  Identify UPPERCASE letters and transliterate them according to a mapping option
+const UPPER = "[" + chars.upperCase + "]";
+const LOWER = "[" + chars.lowerCase + "]";
 
-  - process upper case words with 2 or more letters
-  - process single-letter uppercase word in case it is around uppercase words
+const wordRegex = new RegExp("[" + chars.all + "’]+", "g");
+const upperCaseLetterRegex = new RegExp(UPPER, "g");
+const lowerCaseLetterRegex = new RegExp(LOWER);
+
+// words separated by exactly one of these characters share their uppercase context
+const connectorRegex = /^[-–—\s]$/;
+
+// two or more uppercase letters inside of a mixed-case word, e.g. “JAČ” in “JAČko”;
+// the last uppercase letter before a lowercase one belongs to the lowercase part
+const upperCaseSegmentRegex = new RegExp(
+  UPPER + "’?" + UPPER + "[" + chars.upperCase + "’]*" + "(?!" + LOWER + ")",
+  "g",
+);
+
+/**
+  Split a string into words and describe their case
+
+  @param {string} string - text to split
+  @returns {{text: string, start: number, end: number, upperCaseCount: number, isUpperCase: boolean}[]}
+*/
+function findWords(string) {
+  return Array.from(string.matchAll(wordRegex), ({ 0: text, index }) => {
+    const upperCaseCount = (text.match(upperCaseLetterRegex) || []).length;
+
+    return {
+      text,
+      start: index,
+      end: index + text.length,
+      upperCaseCount,
+      isUpperCase: upperCaseCount > 0 && !lowerCaseLetterRegex.test(text),
+    };
+  });
+}
+
+/**
+  Group neighbouring uppercase words into runs; any other word is a group of its own
+
+  @param {string} string - text the words come from
+  @param {ReturnType<typeof findWords>} words
+  @returns {ReturnType<typeof findWords>[]}
+*/
+function groupUpperCaseRuns(string, words) {
+  const groups = [];
+  let previous;
+
+  for (const word of words) {
+    const continuesRun =
+      previous?.isUpperCase &&
+      word.isUpperCase &&
+      connectorRegex.test(string.slice(previous.end, word.start));
+
+    if (continuesRun) {
+      groups.at(-1).push(word);
+    } else {
+      groups.push([word]);
+    }
+    previous = word;
+  }
+
+  return groups;
+}
+
+/**
+  Identify UPPERCASE words and transliterate them according to a mapping option
+
+  A single capital letter is ambiguous: “Ё” is both “Jo” and “JO”. It is considered
+  uppercase only if its run of neighbouring uppercase words contains a word with
+  2 or more letters. Otherwise it is left for the regular (title case) transliteration.
+
+  Examples
+  Ё БРАНЁ → JO BRAŇO
+  БРАНЁ Ё Ё → BRAŇO JO JO
+
+  Counterexamples (no uppercase context)
+  Ё → Ё
+  Ё Ё дома → Ё Ё дома
 
   @param {string} string - text for mapping
   @param {string} direction - latCyr | cyrLat
   @returns {string} transliterated upper case text
 */
 export function processUpperCase(string, direction) {
-  let spacingChars = "-–—\\s";
+  const { applyTransformations } = direction === "latCyr" ? latCyr : cyrLat;
+  const transliterate = (text) =>
+    applyTransformations(text.toLowerCase()).toUpperCase();
 
-  let multiCharUpperCaseWord =
-    "([" + chars.upperCase + "’]{2,})" + "([^" + chars.lowerCase + "]|$)";
-  let multiCharRegex = new RegExp(multiCharUpperCaseWord, "g");
+  let result = "";
+  let position = 0;
 
-  string = string.replace(multiCharRegex, function ($0, $1, $2) {
-    switch (direction) {
-      case "latCyr":
-        return latCyr.applyTransformations($1.toLowerCase()).toUpperCase() + $2;
-      case "cyrLat":
-        return cyrLat.applyTransformations($1.toLowerCase()).toUpperCase() + $2;
+  for (const group of groupUpperCaseRuns(string, findWords(string))) {
+    const hasUpperCaseContext = group.some(
+      (word) => word.isUpperCase && word.upperCaseCount > 1,
+    );
+
+    for (const { text, start, end } of group) {
+      result += string.slice(position, start);
+      result += hasUpperCaseContext
+        ? transliterate(text)
+        : text.replace(upperCaseSegmentRegex, transliterate);
+      position = end;
     }
-  });
+  }
 
-  let singleCharBeforeUpperCase =
-    "([^" +
-    chars.upperCase +
-    "’]|^)" +
-    "([" +
-    chars.upperCase +
-    "’])" +
-    "(?=[" +
-    spacingChars +
-    "][" +
-    chars.upperCase +
-    "][^" +
-    chars.lowerCase +
-    "’])";
-  let singleCharBeforeRegex = new RegExp(singleCharBeforeUpperCase, "g");
-
-  string = string.replace(singleCharBeforeRegex, function ($0, $1, $2) {
-    switch (direction) {
-      case "latCyr":
-        return $1 + latCyr.applyTransformations($2.toLowerCase()).toUpperCase();
-      case "cyrLat":
-        return $1 + cyrLat.applyTransformations($2.toLowerCase()).toUpperCase();
-    }
-  });
-
-  let singleCharAfterUpperCase =
-    "([" +
-    chars.upperCase +
-    "’][\\s])" +
-    "([" +
-    chars.upperCase +
-    "])" +
-    "([^" +
-    chars.upperCase +
-    "]|$)";
-  let singleCharAfterRegex = new RegExp(singleCharAfterUpperCase, "g");
-
-  string = string.replace(singleCharAfterRegex, function ($0, $1, $2, $3) {
-    switch (direction) {
-      case "latCyr":
-        return (
-          $1 + latCyr.applyTransformations($2.toLowerCase()).toUpperCase() + $3
-        );
-      case "cyrLat":
-        return (
-          $1 + cyrLat.applyTransformations($2.toLowerCase()).toUpperCase() + $3
-        );
-    }
-  });
-
-  return string;
+  return result + string.slice(position);
 }
