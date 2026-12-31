@@ -53,14 +53,13 @@ export function mapDtnlDoubled(string) {
   jo → ё
   ju → ю
   
-  However, when "j" + "vowel" is in place where you could hyphenate a word, 
-  then you translitate "j" + "vowel" to "й" + "vowel" and vice versa.
-  
+  However, when "j" + "vowel" is in place where you could hyphenate a word, then you transliterate "j" + "vowel" to "й" + "vowel" and vice versa.
+
   Examples
   "najatraktivňišŷj" → "найатрактівнїшый"
 
   Counterexamples
-  "najidž" → "наїдж"
+  "najidž" → "наїдж" (no superlative suffix)
 
   Algorithm
   match all words that begin with naj, continue with a vowel and contain one of the superlative suffixes later in the word
@@ -120,35 +119,30 @@ export function mapSoftVowelsSequence(string) {
   Transliterate ja, je, ji, ju at the beginning of the word
 
   Transliteration rules:
-  ja ↔ я
-  je ↔ є
-  ji ↔ ї
-  ju ↔ ю
-  
-  Exception
-  jo ↔ ё
-  We don’t map “jo” here as it a special case handled in separate functions:
-  - mapSoftVowelsSequence
-  - applyTranslitRule(string, exceptions, direction)
-  - mapJojJovBeginningWord
+  ja → я
+  je → є
+  ji → ї
+  ju → ю
 
+  Exception
+  The majority of words that begin with “jo” are spelled with “йо”, so “jo” is not mapped here. The words spelled with “ё” are handled in:
+  - mapSoftVowelsSequence
+  - mapJojJovBeginningWord
+  - mapSingleJo
+  - mapping.johoJomu
 
   Examples
-  jabčanka ↔ ябчанка
-  jedenastka ↔ єденастка
-  jidnaňa ↔ їднаня
-  joho ↔ ёго
-  o-jo-joj ↔ о-ё-ёй
-  jubilant ↔ юбілант
-    
+  jabčanka → ябчанка
+  jedenastka → єденастка
+  jidnaňa → їднаня
+  jubilant → юбілант
+
   Counterexamples
-  jedenadc’atŷj ↔ єденадцятый (ja in the middle)
-  každopadňi ↔ каждопаднї
-  zrivňovaty ↔ зрівнёвати
-  čeľustnŷj ↔ челюстный
+  jogurt → йоґурт (jo, see Exception)
+  hajik → гаїк (inside of a word, see mapSoftVowelAfterHardVowel)
 
   @param {string} string - latin text for mapping
-  @returns {string} - cyrillic text with mapped ja, je, ji, jo, ju
+  @returns {string} - cyrillic text with mapped ja, je, ji, ju
 */
 export function mapSoftVowelAtWordStart(string) {
   // prettier-ignore
@@ -196,11 +190,15 @@ export function mapSoftVowelAfterHardVowel(string) {
   Transliterate words that begin with joj-, jov- from latin to cyrillic
 
   Transliteration rules:
+  joj → ёй
+  jov → ёв
+
+  Examples
   jojkaňa → ёйканя
-  Jovha → Ёвга 
+  Jovha → Ёвга
 
   @param {string} string - latin text for mapping
-  @returns {string} - cyrillic text with mapped joj-, jov- 
+  @returns {string} - cyrillic text with mapped joj-, jov-
 */
 export function mapJojJovBeginningWord(string) {
   // prettier-ignore

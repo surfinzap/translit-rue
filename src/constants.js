@@ -153,7 +153,7 @@ export const mapping = {
     "Ž’": "Жь",
   },
   "hardConsonants": {
-    // cja, cji, cjo, cju, sja, sji, sjo, sju, rja, rji, rjo, rju, zja, zji, zjo, zju
+    // c’, s’, r’, z’, ž’ + a, i, o, u
     // keep these characters together, do not optimize by removing first letters
     "c’a": "ця",
     "C’a": "Ця",

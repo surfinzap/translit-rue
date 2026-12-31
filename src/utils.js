@@ -1,7 +1,7 @@
 import { chars, mapping } from "./constants.js";
 
 /** 
-  Identify apostrophe candidates around 'hardConsonants' and 'digraphs' and normalize them with the (8217)
+  Normalize apostrophes to the (8217) where they are part of a word: after c, s, r, z, ž (before a vowel or at the end of the word) and before “o” at the beginning of the word
 
   Inputs
   '  (39)     dumb single quote
@@ -17,7 +17,6 @@ import { chars, mapping } from "./constants.js";
   ’  (8217)		right single quotation mark
   (In theory, the output should be (700), however (700) is often not included in fonts, so the 8217 is a viable alternative)
 
-  Normalizes apostrophes to a consistent character in the given string.
   @param {string} string - The input string containing text with various apostrophe forms.
   @returns {string} - The string with normalized apostrophes.
 */
@@ -64,19 +63,14 @@ export function normalizeApostrophes(string) {
 }
 
 /**
- * Normalize stray homoglyphs on a per-word basis.
- *
- * For direction "latCyr": if a word is mostly Latin letters,
- * then convert any stray Cyrillic homoglyphs to their Latin equivalent.
- *
- * For direction "cyrLat": if a word is mostly Cyrillic,
- * then convert any stray Latin homoglyphs to their Cyrillic equivalent.
- *
- * @param {string} text - The input text.
- * @param {string} direction - "latCyr" or "cyrLat".
- * @returns {string} - The text with per-word homoglyph fixes.
- */
+  Normalize stray homoglyphs on a per-word basis
 
+  Each word is unified to the script that most of its letters belong to, in both directions. The direction only decides a tie: the word is then taken as written in the source script (Latin for "latCyr", Cyrillic for "cyrLat").
+
+  @param {string} text - latin, cyrillic or mixed text
+  @param {string} direction - latCyr | cyrLat
+  @returns {string} - text with per-word homoglyph fixes
+*/
 export function normalizeHomoglyphs(text, direction) {
   const LETTER_REGEX = new RegExp(`[${chars.lowerCase}]+`, "giu");
   const LATIN_REGEX = new RegExp(`[${chars.latinLowerCase}]`, "giu");

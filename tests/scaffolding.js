@@ -66,15 +66,17 @@ export let lowerCaseWords = {
   "car’u": "царю",
   "Chlopci": "Хлопці",
   "chyža": "хижа",
-  "text Text": "текст Текст", // exception
-  "Text text": "Текст текст", // exception
-  "text": "текст", // exception
-  "textovŷj": "текстовый", // exception
-  "Textovŷj": "Текстовый", // exception
-  "taxi": "таксі", // exception
-  "Taxi": "Таксі", // exception
-  "Jožko": "Йожко", // exception
-  "Jožkovomu": "Йожковому", // exception
+
+  // exceptions
+  "text Text": "текст Текст",
+  "Text text": "Текст текст",
+  "text": "текст",
+  "textovŷj": "текстовый",
+  "Textovŷj": "Текстовый",
+  "taxi": "таксі",
+  "Taxi": "Таксі",
+  "Jožko": "Йожко",
+  "Jožkovomu": "Йожковому",
 
   "ser’jozno": "серьёзно",
   "objisty": "объїсти",
@@ -114,8 +116,7 @@ export let lowerCaseWords = {
   "zrivňovaty": "зрівнёвати",
   "čeľustnŷj": "челюстный",
 
-  // jo is a special case
-  // majority of words starts with "йо"
+  // jo at the beginning of the word that stays “йо”
   "jotovanŷma": "йотованыма",
   "Joakim": "Йоакім",
   "jobovskŷj": "йобовскый",
@@ -168,13 +169,13 @@ export let lowerCaseWords = {
   "O-Jo-Joj": "О-Ё-Ёй",
   "o-jo-joj": "о-ё-ёй",
 
-  // exceptions
+  // joho, jomu
   "joho": "ёго",
   "jomu": "ёму",
   "Joho": "Ёго",
   "Jomu": "Ёму",
 
-  // Ja, je, ji, jo, ju before a vowel:
+  // Ja, je, ji, jo, ju after a vowel:
   "bajusatŷj": "баюсатый",
   "Bajerivc’i": "Баєрівцї",
   "hajik": "гаїк",
@@ -242,7 +243,7 @@ export let lowerCaseWords = {
   "leoparďij": "леопардїй",
   "beznaďijno": "безнадїйно",
 
-  //d + ja, je, ji, jo, ju
+  // d + ja, je, ji, jo, ju
   "predjidlo": "предъїдло",
   "adjektiviv": "адъєктівів",
   "nadjazd": "надъязд",

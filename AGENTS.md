@@ -9,7 +9,7 @@ Rules live in `.claude/rules/`, one file per task. Read the ones that match what
 | File | Read it when |
 | --- | --- |
 | `implementation.md` | changing anything in `src/` or `tests/`: the process, where a change goes, the order of the rules, writing tests, formatting regexes |
-| `comments.md` | writing or changing a comment or JSDoc in `src/` |
+| `comments.md` | writing or changing a comment in `src/` or `tests/`, or JSDoc |
 | `verification.md` | finishing a change, or changing a file the agent instructions describe: the checks in order, what runs without you, which instructions to update |
 
 ## Skills

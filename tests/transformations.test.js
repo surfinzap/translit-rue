@@ -70,7 +70,7 @@ describe("(l→c, unit) Superlative transliteration:\n", () => {
 
     // false positive
     "najidž": "najidž",
-    "najveksyj": "najveksyj", //naj following a consonant
+    "najveksyj": "najveksyj", // naj followed by a consonant
   };
 
   Object.keys(testCase).forEach((key) => {
@@ -109,7 +109,7 @@ describe("(l→c, c→l, unit) consecutive soft vowels (ja, je, ji, jo, ju):\n",
     "Jujuj": "Ююj",
     "Jujujuj": "Юююj",
 
-    //false positives for unit test
+    // false positives for unit test
     "jaj": "jaj",
     "jej": "jej",
     "jij": "jij",
@@ -208,7 +208,7 @@ describe("(l→c, unit) Consolidate letter group (ďď | ťť | ňň | ľľ) fol
     "bulla": "bulla",
     "Tallin": "Tallin",
 
-    //false positive, mix of d-t-n-l
+    // false positive, mix of d-t-n-l
     "odťikaty": "odťikaty",
   };
 
@@ -253,7 +253,7 @@ describe("(c→l, unit) Consolidate letter group (дд | тт | нн | лл) fol
     "булла": "булла",
     "Таллін": "Таллін",
 
-    //false positive, mix of d-t-n-l
+    // false positive, mix of d-t-n-l
     "одтїкати": "одтїкати",
   };
 
@@ -267,7 +267,7 @@ describe("(c→l, unit) Consolidate letter group (дд | тт | нн | лл) fol
   });
 });
 
-describe("(l→c, unit) Ja, je, ji, jo, ju before a vowel:\n", () => {
+describe("(l→c, unit) Ja, je, ji, jo, ju after a vowel:\n", () => {
   let testCase = {
     "bajusatŷj": "baюsatŷj",
     "Bajerivc’i": "Baєrivc’i",
@@ -326,9 +326,9 @@ describe("(l→c, unit) Ja, je, ji, jo, ju before a vowel:\n", () => {
   });
 });
 
-describe("(c→l, unit) Ja, je, ji, jo, ju before a vowel:\n", () => {
+describe("(c→l, unit) Ja, je, ji, jo, ju after a vowel:\n", () => {
   let testCase = {
-    // there are cyrillic vowels before ja, je,...
+    // the vowels before ja, je, ji, jo, ju are Cyrillic
 
     "bаjusatŷj": "bаюsatŷj",
     "Bаjerivc’i": "Bаєrivc’i",

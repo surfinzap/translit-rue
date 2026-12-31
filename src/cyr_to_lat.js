@@ -4,27 +4,27 @@ import { applyTranslitRule } from "./utils.js";
 /**  
   Consolidate letter group (дд | тт | нн | лл) followed by яєїёю
 
-  Naive transliteration would be to translate:
+  Naive transliteration would be to transliterate:
   first “д” → d
   and the rest “дя” → ďa
 
-  However, the correct transliteration is double the accents on consonants:
+  However, the correct transliteration is to double the accents on consonants:
   ддя → ďďa
 
   Examples
-  oďďilena → оддїлена
-  žyťťa → життя
-  raňňij → раннїй
-  ľľaty → лляти
+  оддїлена → oďďilena
+  життя → žyťťa
+  раннїй → raňňij
+  лляти → ľľaty
 
-  Counterexamples (unaccented dd, tt, nn, ll)
-  naddunajskŷj → наддунайскый
-  motto → мотто
-  Humenne → Гуменне
-  Tallin → Таллін
+  Counterexamples (дд, тт, нн, лл not followed by яєїёю)
+  наддунайскый → naddunajskŷj
+  мотто → motto
+  Гуменне → Humenne
+  Таллін → Tallin
 
-  Counterexamples (combination of letters, e.g d–t)
-  odťikaty → одтїкати
+  Counterexamples (combination of letters, e.g. д–т)
+  одтїкати → odťikaty
 
   @param {string} string - input text for mapping
   @returns {string} - where the first (д| т | н | л) of the group is transliterated to its latin accented equivalent
@@ -44,7 +44,7 @@ export function mapDtnlDoubled(string) {
 }
 
 /**
-  Transliterate consecutive soft vowels (ja, je, ji, jo, ju) from cyrillic to latin
+  Transliterate consecutive soft vowels (я, є, ї, ё, ю) from cyrillic to latin
 
   Transliteration rules:
   jajaj ↔ яяй
@@ -55,7 +55,7 @@ export function mapDtnlDoubled(string) {
   jujuj ↔ ююй
 
   Counterexamples
-  singles, e.g. joj
+  singles, e.g. ёй
 
   @param {string} string - cyrillic text for mapping
   @returns {string} - latin text with mapped я, є, ї, ё, ю
@@ -90,16 +90,15 @@ export function mapSoftVowelsSequence(string) {
   joho ↔ ёго
   o-jo-joj ↔ о-ё-ёй
   jubilant ↔ юбілант
-    
-  Counterexamples
-  jedenadc’atŷj ↔ єденадцятый (ja in the middle)
+
+  Counterexamples (after a consonant)
+  jedenadc’atŷj ↔ єденадцятый (я in the middle)
   každopadňi ↔ каждопаднї
   zrivňovaty ↔ зрівнёвати
   čeľustnŷj ↔ челюстный
 
   @param {string} string - cyrillic text for mapping
   @returns {string} - latin text with mapped я, є, ї, ё, ю
-
 */
 export function mapSoftVowelAtWordStart(string) {
   // prettier-ignore

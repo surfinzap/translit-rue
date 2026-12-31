@@ -43,3 +43,11 @@ All sections are optional. Use one when it helps the reader, not to fill a templ
 - Examples show the final result. Check them: run the word through `translit()` and write what it returns.
 - Each word is in one script; see `implementation.md` (*Mixed scripts*).
 - `@param` and `@returns` name the right script. The two direction files mirror each other, and a copied block easily keeps the wrong one.
+
+## Comments in tests
+
+A comment in a test explains the test, not the library. Why the library behaves a certain way belongs in the JSDoc of the function; if you learn it only from a test, move it there.
+
+- **Keep:** a heading over a group of words, what a false positive guards against, what the eye cannot see (which letter is the lookalike), why the setup is unusual, a known gap in the examples.
+- **Prefer the test title** when the comment says what the case checks: a title shows up in a failure, a comment does not.
+- **Label a group once**, not every line in it.

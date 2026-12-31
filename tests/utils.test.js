@@ -116,12 +116,12 @@ describe("(c→l) Normalize homoglyphs:\n", () => {
   // Cyrillic+Stray Latin | Cyrillic | Latin
   let homoglyphsCyrLat = [
     ["Aкорд", "Акорд", "Akord"], // A
-    ["Вера", "Вера", "Vera"], // a
+    ["Верa", "Вера", "Vera"], // a
     ["Bеранда", "Веранда", "Veranda"], // B
     ["Cтраа", "Страа", "Straa"], // C
     ["cтраа", "страа", "straa"], // c
     ["Eбола", "Ебола", "Ebola"], // E
-    ["ебола", "ебола", "ebola"], // e
+    ["eбола", "ебола", "ebola"], // e
     ["Hаїдж", "Наїдж", "Najidž"], // H
     ["Iля", "Іля", "Iľa"], // I
     ["iз", "із", "iz", "skipStray"], // i
@@ -235,7 +235,7 @@ describe("(l→c) Normalize homoglyphs:\n", () => {
     ["Оtec’", "Otec’", "Отець"], // O
     ["оtec’", "otec’", "отець"], // o
     ["Рtašata", "Ptašata", "Пташата"], // P
-    ["рtašata", "ptašata", "пташата"], // P
+    ["рtašata", "ptašata", "пташата"], // p
     ["Тeper’", "Teper’", "Теперь"], // T
     ["Teхt", "Text", "Текст"], // x
     ["vŷstupуtу", "vŷstupyty", "выступити"], // y
@@ -329,8 +329,12 @@ describe("(unit) Uppercase tests:\n", () => {
     "Title Case String": "Title Case String",
     "Sentence case string": "Sentence case string",
     "A sentence case string": "A sentence case string",
-    "Ŷ": "Ŷ", // SINGLE LETTER WITHOUT UPPERCASE CONTEXT
-    "Ы": "Ы", // SINGLE LETTER WITHOUT UPPERCASE CONTEXT
+    "C’ilŷj": "C’ilŷj",
+    "Цїлый": "Цїлый",
+
+    // Single letters without uppercase context
+    "Ŷ": "Ŷ",
+    "Ы": "Ы",
 
     // Upper case variations
     "ONE LETTER G JI UPPER CASE": "ОНЕ ЛЕТТЕР Ґ Ї УППЕР ЦАСЕ",
@@ -359,9 +363,6 @@ describe("(unit) Uppercase tests:\n", () => {
 
     // Uppercase context reaches over any number of single letters
     "JO JA JU UPPERCASE JO JA JU": "Ё Я Ю УППЕРЦАСЕ Ё Я Ю",
-
-    "C’ilŷj": "C’ilŷj", //false positive
-    "Цїлый": "Цїлый", //false positive
 
     ...mapObjectToUpperCase(lowerCaseWords),
   };
@@ -403,9 +404,7 @@ describe("(unit) Single capital letters without uppercase context:\n", () => {
 });
 
 describe("(unit) Uppercase segments in mixed-case words:\n", () => {
-  // processUpperCase leaves out a capital followed by a lowercase letter, because
-  // it may start a title case pair (Ch → Х, Ja → Я). The regular transliteration
-  // converts it afterwards, so the output of processUpperCase is only halfway done.
+  // The second column is the halfway output of processUpperCase, see upperCaseSegmentRegex
   for (const [input, afterUpperCase, final] of [
     ["NAChŷža", "НАChŷža", "НАХыжа"], // “Ch” stays together, not НАЦгыжа
     ["miniJAČ", "miniЯЧ", "мініЯЧ"], // no lowercase letter follows, nothing is left out
