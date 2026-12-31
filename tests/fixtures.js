@@ -11,7 +11,7 @@ export function mapArrayToUpperCase(testCase) {
   return testCase.map((test) => test.map((item) => item.toUpperCase()));
 }
 
-export let lowerCaseWords = {
+export let words = {
   "zazr’ila": "зазрїла",
   "Otec’": "Отець",
   "c’ile": "цїле",

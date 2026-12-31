@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { translit } from "../src/translit.js";
-import { mapObjectToUpperCase, lowerCaseWords } from "./scaffolding.js";
+import { mapObjectToUpperCase, words } from "./fixtures.js";
 
 describe("Module tests:\n", () => {
   let testCase = {
@@ -8,8 +8,8 @@ describe("Module tests:\n", () => {
     "ŷ": "ы",
     "Ji": "Ї",
 
-    ...lowerCaseWords,
-    ...mapObjectToUpperCase(lowerCaseWords),
+    ...words,
+    ...mapObjectToUpperCase(words),
   };
 
   Object.keys(testCase).forEach((key) => {

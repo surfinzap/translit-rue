@@ -46,7 +46,7 @@ A short title that says what works now, a backslash for a line break, then an ex
 - **`latCyr` first, then `cyrLat`.** Give both only when the fix changes both; many fixes concern one direction.
 - **Input → output only.** The title says it was wrong before; the old output is noise.
 - **One example per direction.** When an item merged two cases, pick the more common one.
-- **Real Rusyn words**, from the raw line or from `lowerCaseWords` in `tests/scaffolding.js`. Do not invent a word or a spelling; ask the owner.
+- **Real Rusyn words**, from the raw line or from `words` in `tests/fixtures.js`. Do not invent a word or a spelling; ask the owner.
 - **No example** where there is nothing to show (types, packaging).
 
 ## 5. Check every example

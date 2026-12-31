@@ -3,7 +3,7 @@ import { createRequire } from "module";
 import { URL } from "url";
 import { createContext, runInContext } from "vm";
 import { describe, expect, it } from "vitest";
-import { mapObjectToUpperCase, lowerCaseWords } from "./scaffolding.js";
+import { mapObjectToUpperCase, words } from "./fixtures.js";
 import * as esBuild from "../dist/translit.es.js";
 
 /**
@@ -23,8 +23,8 @@ runInContext(
 );
 
 const testCase = {
-  ...lowerCaseWords,
-  ...mapObjectToUpperCase(lowerCaseWords),
+  ...words,
+  ...mapObjectToUpperCase(words),
 };
 
 describe.each([

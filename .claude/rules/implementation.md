@@ -38,9 +38,10 @@ Read it in `translit()` and in `applyTransformations()` of each direction. The i
 
 ## Writing tests
 
-- `lowerCaseWords` in `tests/scaffolding.js` is the main word list, Latin → Cyrillic. Each word, and its uppercase form, runs through `translit()` in both directions and through every build, so an entry must survive the round trip. A word that converts in one direction only gets its own test in `tests/translit.test.js`.
+- `words` in `tests/fixtures.js` is the main word list, Latin → Cyrillic. Each word, and its uppercase form, runs through `translit()` in both directions and through every build, so an entry must survive the round trip. A word that converts in one direction only gets its own test in `tests/translit.test.js`.
 - `tests/transformations.test.js` tests one `map…()` function at a time. The expected output is halfway converted: only the letters that function changes.
-- `tests/utils.test.js` covers normalization and uppercase words.
+- `tests/utils.test.js` covers normalization.
+- `tests/upper_case.test.js` covers uppercase words.
 - Add false positives: similar words the rule must leave alone.
 - Put the word in the test title, so a failure names it.
 
