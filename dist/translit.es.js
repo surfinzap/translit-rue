@@ -309,7 +309,7 @@ var u = {
 // src/utils.js
 function d(e) {
 	let t = "'’ʼ‘‛´`′";
-	return e = e.replace(RegExp(`([csrzž])([${t}])([aeiou])`, "gi"), "$1’$3"), e = e.replace(RegExp(`([csrzž])([${t}])(\\B)`, "gi"), "$1’$3"), e = e.replace(RegExp(`(\\B)([${t}])([o])`, "gi"), "$1’$3");
+	return e = e.replace(RegExp(`([csrzž])([${t}])(?![\\d_])`, "gi"), "$1’"), e = e.replace(RegExp(`(\\B)([${t}])([o])`, "gi"), "$1’$3");
 }
 function f(e, t, n) {
 	if (n === "cyrLat") for (let n in t) {

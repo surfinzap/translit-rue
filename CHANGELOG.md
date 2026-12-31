@@ -9,6 +9,7 @@
 - Fixed uppercase words written with a non-typographic apostrophe (e.g. `C'ILŶJ` gave `Ц'ІЛЫЙ` or `ЦьІЛЫЙ` instead of `ЦЇЛЫЙ`).
 - Fixed `Ňe`, `Ňo` and `Ňu` producing a Latin `H` instead of a Cyrillic `Н` (e.g. `Ňej` gave `Гєй` instead of `Нєй`)
 - Fixed an accented letter being treated as the start of a new word (e.g. `čjovha` gave `чёвга` instead of `чйовга`)
+- Fixed a non-typographic apostrophe before a consonant not being recognized (e.g. `štos'ka` gave `штос'ка` instead of `штоська`, `ser'jozno` gave `сер'йозно` instead of `серьёзно`)
 
 ### 🔨 Maintenance
 - Test the distributed ES, CJS and UMD builds, not only the source

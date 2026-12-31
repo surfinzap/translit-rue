@@ -49,6 +49,13 @@ describe("(unit) Normalize apostrophes:\n", () => {
     "str´is´i": "str’is’i",
   };
 
+  let beforeConsonant = {
+    "štos'ka": "štos’ka",
+    "Myž'ko": "Myž’ko",
+    "ser'jozno": "ser’jozno",
+    "džmur'klo": "džmur’klo",
+  };
+
   let accentsEnd = {
     "Otec'": "Otec’",
     "jes'": "jes’",
@@ -64,6 +71,8 @@ describe("(unit) Normalize apostrophes:\n", () => {
   let expectedUseCases = {
     ...generateAccents(hardConsonants, accentChars),
     ...mapObjectToUpperCase(generateAccents(hardConsonants, accentChars)),
+    ...generateAccents(beforeConsonant, accentChars),
+    ...mapObjectToUpperCase(generateAccents(beforeConsonant, accentChars)),
     ...generateAccents(accentsEnd, accentChars),
     ...mapObjectToUpperCase(generateAccents(accentsEnd, accentChars)),
     ...generateAccents(accentsStart, accentChars),
@@ -98,6 +107,9 @@ describe("(unit) Normalize apostrophes:\n", () => {
     "t'u": "t'u",
     "n'u": "n'u",
     "l'u": "l'u",
+
+    // a digit after the apostrophe
+    "s'1": "s'1",
   };
 
   Object.keys(falsePositives).forEach((key) => {

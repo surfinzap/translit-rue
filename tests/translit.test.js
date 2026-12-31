@@ -84,6 +84,26 @@ describe("Case of single-letter words survives Lat → Cyr → Lat", () => {
   });
 });
 
+describe("Any apostrophe before a consonant", () => {
+  for (const [latin, cyrillic] of [
+    ["štos’ka", "штоська"],
+    ["Myž’ko", "Мижько"],
+    ["ser’jozno", "серьёзно"],
+    ["džmur’klo", "джмурькло"],
+  ]) {
+    for (const apostrophe of "'’ʼ‘‛´`′") {
+      const input = latin.replace("’", apostrophe);
+
+      it(`${input} → ${cyrillic}`, () => {
+        expect(translit(input, "latCyr")).toBe(cyrillic);
+        expect(translit(input.toUpperCase(), "latCyr")).toBe(
+          cyrillic.toUpperCase(),
+        );
+      });
+    }
+  }
+});
+
 // made-up strings: an accented letter before “j” does not start a new word
 describe("No word boundary after an accented letter", () => {
   for (const [latin, cyrillic] of [

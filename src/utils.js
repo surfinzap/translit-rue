@@ -1,7 +1,7 @@
 import { chars, mapping } from "./constants.js";
 
 /** 
-  Normalize apostrophes to the (8217) where they are part of a word: after c, s, r, z, ž (before a vowel or at the end of the word) and before “o” at the beginning of the word
+  Normalize apostrophes to the (8217) where they are part of a word: after c, s, r, z, ž (before any letter or at the end of the word) and before “o” at the beginning of the word
 
   Inputs
   '  (39)     dumb single quote
@@ -17,34 +17,33 @@ import { chars, mapping } from "./constants.js";
   ’  (8217)		right single quotation mark
   (In theory, the output should be (700), however (700) is often not included in fonts, so the 8217 is a viable alternative)
 
+  Examples
+  kur'atko → kur’atko
+  štos'ka → štos’ka
+  jes' → jes’
+
+  Counterexamples
+  d'a (d, t, n, l are softened with a caron: ďa)
+
+  Trade-off
+  A closing quote after c, s, r, z, ž looks the same as an apostrophe, so it is changed as well: 'text s' → 'text s’
+
   @param {string} string - The input string containing text with various apostrophe forms.
   @returns {string} - The string with normalized apostrophes.
 */
 export function normalizeApostrophes(string) {
   const accentChars = "'’ʼ‘‛´`′";
 
-  // match hard consonants
+  // match accents after hard consonants
   string = string.replace(
     // prettier-ignore
     new RegExp(
       `([csrzž])` +
       `([${accentChars}])` +
-      `([aeiou])`,
+      `(?![\\d_])`,
       "gi"
     ),
-    "$1’$3",
-  );
-
-  // match ending accents
-  string = string.replace(
-    // prettier-ignore
-    new RegExp(
-      `([csrzž])` +
-      `([${accentChars}])` +
-      `(\\B)`,
-      "gi"
-    ),
-    "$1’$3",
+    "$1’",
   );
 
   // match starting accents
