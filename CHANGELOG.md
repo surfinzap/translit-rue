@@ -14,6 +14,7 @@
 - Run the linter, the formatting check and the build in CI, and show the output of failed tests
 - Run the tests before each commit
 - Add instructions for AI agents
+- Update NPM packages to their latest versions
 
 
 
