@@ -148,8 +148,56 @@ describe("Older spelling with ъ after б", () => {
     ["объїсти", "objisty"],
     ["Объїсти", "Objisty"],
     ["ОБЪЇСТИ", "OBJISTY"],
+    ["объєкт", "objekt"],
+    ["Объєкт", "Objekt"],
+    ["ОБЪЄКТ", "OBJEKT"],
+    // single syllables, because there are no example words
+    ["бъя", "bja"],
+    ["бъё", "bjo"],
+    ["бъю", "bju"],
   ]) {
     it(`${cyrillic} → ${latin}, one way only`, () => {
+      expect(translit(cyrillic, "cyrLat")).toBe(latin);
+    });
+  }
+});
+
+describe("ъ after t, l, c, s, r", () => {
+  // single syllables, because not every pair has an example word
+  for (const [latin, cyrillic] of [
+    ["tja", "тъя"],
+    ["tje", "тъє"],
+    ["tji", "тъї"],
+    ["tjo", "тъё"],
+    ["tju", "тъю"],
+    ["lja", "лъя"],
+    ["lje", "лъє"],
+    ["lji", "лъї"],
+    ["ljo", "лъё"],
+    ["lju", "лъю"],
+    ["cja", "цъя"],
+    ["cje", "цъє"],
+    ["cji", "цъї"],
+    ["cjo", "цъё"],
+    ["cju", "цъю"],
+    ["sja", "съя"],
+    ["sje", "съє"],
+    ["sji", "съї"],
+    ["sjo", "съё"],
+    ["sju", "съю"],
+    ["rja", "ръя"],
+    ["rje", "ръє"],
+    ["rji", "ръї"],
+    ["rjo", "ръё"],
+    ["rju", "ръю"],
+    ["Tja", "Тъя"],
+    ["Lja", "Лъя"],
+    ["Cja", "Цъя"],
+    ["Sja", "Съя"],
+    ["Rja", "Ръя"],
+  ]) {
+    it(`${latin} ↔ ${cyrillic}`, () => {
+      expect(translit(latin, "latCyr")).toBe(cyrillic);
       expect(translit(cyrillic, "cyrLat")).toBe(latin);
     });
   }

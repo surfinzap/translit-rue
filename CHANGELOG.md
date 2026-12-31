@@ -15,6 +15,8 @@
 - Fixed `jo` ↔ `ё` after `b`, `p`, `v`, `m`, `f` (e.g. `bjo` gave `бйо` instead of `бё`, and `бё` gave `b’o` instead of `bjo`)
 - Fixed `’e` ↔ `є` after `c`, `s`, `r`, `z`, `ž` (e.g. `pes’e` gave `песье` instead of `песє`, and `песє` gave `pesje` instead of `pes’e`)
 - Fixed an extra `ъ` in `bji` → `бї` (e.g. `objidnaty` gave `объїднати` instead of `обїднати`, `objisty` gave `объїсти` instead of `обїсти`). The older spelling `объїсти` still gives `objisty`
+- Fixed `ъ` before a soft vowel after `т`, `л`, `ц`, `с`, `р` in both directions (e.g. `interjekcija` gave `інтерєкція` instead of `інтеръєкція`, and `інтеръєкція` gave `interъjekcija` instead of `interjekcija`)
+- Fixed `ъ` being left in the Latin text in the older spelling with `ъ` after `б` before `я`, `є`, `ё`, `ю` (e.g. `объєкт` gave `obъjekt` instead of `objekt`)
 
 ### 🔨 Maintenance
 - Test the distributed ES, CJS and UMD builds, not only the source

@@ -277,9 +277,18 @@ export let words = {
   "konjunktura": "конъюнктура",
   "injekcija": "інъєкція",
 
+  // s + ju, r + je (no examples for other vowels)
+  "disjunkcija": "дісъюнкція",
+  "Disjunkcija": "Дісъюнкція",
+  "interjekcija": "інтеръєкція",
+  "Interjekcija": "Інтеръєкція",
+  // false positive: “ь” and not “ъ” after r’
+  "inter’jer": "інтерьєр",
+
   // missing examples for:
   // t + ja, je, ji, jo, ju
   // l + ja, je, ji, jo, ju
+  // c + ja, je, ji, jo, ju
 
   // superlative
   "najatraktivňišŷj": "найатрактівнїшый",

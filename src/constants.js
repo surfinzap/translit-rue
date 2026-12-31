@@ -263,13 +263,75 @@ export const mapping = {
     "Njo": "Нъё",
     "Nju": "Нъю",
 
-    // haven’t found examples for:
+    // t, l, c, s, r: softness after them is written with a caron or “’”, so a plain “j” before a vowel means “ъ”
+    // only s and r have example words (disjunkcija, interjekcija)
     // t + ja, je, ji, jo, ju
+    "tja": "тъя",
+    "tje": "тъє",
+    "tji": "тъї",
+    "tjo": "тъё",
+    "tju": "тъю",
+    "Tja": "Тъя",
+    "Tje": "Тъє",
+    "Tji": "Тъї",
+    "Tjo": "Тъё",
+    "Tju": "Тъю",
+
     // l + ja, je, ji, jo, ju
+    "lja": "лъя",
+    "lje": "лъє",
+    "lji": "лъї",
+    "ljo": "лъё",
+    "lju": "лъю",
+    "Lja": "Лъя",
+    "Lje": "Лъє",
+    "Lji": "Лъї",
+    "Ljo": "Лъё",
+    "Lju": "Лъю",
+
+    // c + ja, je, ji, jo, ju
+    "cja": "цъя",
+    "cje": "цъє",
+    "cji": "цъї",
+    "cjo": "цъё",
+    "cju": "цъю",
+    "Cja": "Цъя",
+    "Cje": "Цъє",
+    "Cji": "Цъї",
+    "Cjo": "Цъё",
+    "Cju": "Цъю",
+
+    // s + ja, je, ji, jo, ju
+    "sja": "съя",
+    "sje": "съє",
+    "sji": "съї",
+    "sjo": "съё",
+    "sju": "съю",
+    "Sja": "Съя",
+    "Sje": "Съє",
+    "Sji": "Съї",
+    "Sjo": "Съё",
+    "Sju": "Съю",
+
+    // r + ja, je, ji, jo, ju
+    "rja": "ръя",
+    "rje": "ръє",
+    "rji": "ръї",
+    "rjo": "ръё",
+    "rju": "ръю",
+    "Rja": "Ръя",
+    "Rje": "Ръє",
+    "Rji": "Ръї",
+    "Rjo": "Ръё",
+    "Rju": "Ръю",
   },
   "hardSignAfterB": {
     // Cyrillic → Latin only: “ъ” is not written after “б” (objisty → обїсти), but the older spelling “объїсти” is still read
+    "bja": "бъя",
+    "bje": "бъє",
     "bji": "бъї",
+    "bjo": "бъё",
+    "bju": "бъю",
   },
   "softVowels": {
     "ja": "я",
