@@ -195,6 +195,9 @@ export let words = {
   "hajik": "гаїк",
   "zajačaty": "заячати",
   "lyšajovŷj": "лишаёвый",
+  "koľajovŷj": "коляёвый",
+  "jednokoľajovŷj": "єдноколяёвый",
+  "buďejovic’kŷj": "будєёвіцькый",
 
   "akceleracija": "акцелерація",
   "akciji": "акції",

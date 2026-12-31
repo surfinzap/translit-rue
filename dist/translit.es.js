@@ -481,7 +481,7 @@ function x(e) {
 var S = /* @__PURE__ */ t({
 	applyTransformations: () => D,
 	mapDtnlDoubled: () => C,
-	mapSoftVowelAfterHardVowel: () => E,
+	mapSoftVowelAfterVowel: () => E,
 	mapSoftVowelAtWordStart: () => T,
 	mapSoftVowelsSequence: () => w
 });
@@ -504,7 +504,7 @@ function T(e) {
 	});
 }
 function E(e) {
-	let t = RegExp(`([${n.cyrillicHard}])([${n.cyrillicSoft}])`, "gi");
+	let t = RegExp(`([${n.cyrillicHard}${n.cyrillicSoft}])([${n.cyrillicSoft}])`, "gi");
 	return e.replace(t, function(e, t, n) {
 		return t + f(n, u.softVowels, "cyrLat");
 	});

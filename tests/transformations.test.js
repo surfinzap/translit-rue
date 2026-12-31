@@ -382,14 +382,18 @@ describe("(c→l, unit) Ja, je, ji, jo, ju after a vowel:\n", () => {
     "Bardеjov": "Bardеёv",
 
     "naďїjov": "naďїёv",
+
+    // after a soft vowel
+    "kolяjovŷj": "kolяёvŷj",
+    "budєjovic’kŷj": "budєёvic’kŷj",
   };
 
   Object.keys(testCase).forEach((key) => {
     it(`Cyrillic → Latin: ${testCase[key]}`, () => {
-      expect(cyrLat.mapSoftVowelAfterHardVowel(testCase[key])).toBe(key);
+      expect(cyrLat.mapSoftVowelAfterVowel(testCase[key])).toBe(key);
     });
     it(`Latin → Latin (no change): ${key}`, () => {
-      expect(cyrLat.mapSoftVowelAfterHardVowel(key)).toBe(key);
+      expect(cyrLat.mapSoftVowelAfterVowel(key)).toBe(key);
     });
   });
 });

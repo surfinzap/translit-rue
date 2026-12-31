@@ -114,12 +114,13 @@ export function mapSoftVowelAtWordStart(string) {
 }
 
 /**
-  Transliterate я, є, ї, ё, ю after a vowel (а, е, і, о, у, и, ы, ї)
+  Transliterate я, є, ї, ё, ю after a vowel, hard (а, е, і, о, у, и, ы, ї) or soft (я, є, ї, ё, ю)
 
   Examples
   bajusatŷj	↔ баюсатый
   akciji ↔ акції
   čornyjova ↔ чорниёва
+  koľajovŷj ↔ коляёвый
   oklejuju ↔ оклеюю
   svojoj ↔ своёй
   šŷje ↔ шыє
@@ -128,10 +129,10 @@ export function mapSoftVowelAtWordStart(string) {
   @param {string} string - cyrillic text for mapping
   @returns {string} - latin text with mapped я, є, ї, ё, ю
 */
-export function mapSoftVowelAfterHardVowel(string) {
+export function mapSoftVowelAfterVowel(string) {
   // prettier-ignore
   const re = new RegExp(
-    `([${vowelsLowerCase.cyrillicHard}])` +
+    `([${vowelsLowerCase.cyrillicHard}${vowelsLowerCase.cyrillicSoft}])` +
     `([${vowelsLowerCase.cyrillicSoft}])`,
     "gi"
   );
@@ -151,7 +152,7 @@ export function applyTransformations(string) {
   const transformations = [
     mapSoftVowelsSequence,
     mapSoftVowelAtWordStart,
-    mapSoftVowelAfterHardVowel,
+    mapSoftVowelAfterVowel,
     mapDtnlDoubled,
   ];
 
