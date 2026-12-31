@@ -340,19 +340,19 @@ function m(e) {
 	});
 }
 function h(e) {
-	let t = RegExp(`(\\b)(naj)([${n.latin}])([${s.lowerCase}]+?)(šŷj|šoho|šomu|šim|šŷm|šŷ|šŷch|šŷma|ša|šoj|šij|šu|šov|še)`, "gi");
+	let t = RegExp(`(^|[^${s.all}])(naj)([${n.latin}])([${s.lowerCase}]+?)(šŷj|šoho|šomu|šim|šŷm|šŷ|šŷch|šŷma|ša|šoj|šij|šu|šov|še)`, "gi");
 	return e.replace(t, function(e, t, n, r, i, a) {
 		return t + f(n, u.singleChars, "latCyr") + r + i + a;
 	});
 }
 function g(e) {
-	let t = /* @__PURE__ */ RegExp("(\\b)((jo|ja|je|ji|ju){2,})", "gi");
+	let t = RegExp(`(^|[^${s.all}])((jo|ja|je|ji|ju){2,})`, "gi");
 	return e.replace(t, function(e, t, n) {
 		return t + f(n, u.softVowels, "latCyr");
 	});
 }
 function _(e) {
-	let t = /* @__PURE__ */ RegExp("(\\b)(j)([aeiuyŷ])", "gi");
+	let t = RegExp(`(^|[^${s.all}])(j)([aeiuyŷ])`, "gi");
 	return e.replace(t, function(e, t, n, r) {
 		return t + f(n + r, u.softVowels, "latCyr");
 	});
@@ -364,7 +364,7 @@ function v(e) {
 	});
 }
 function y(e) {
-	let t = /* @__PURE__ */ RegExp("(\\b)(joj|jov)", "gi");
+	let t = RegExp(`(^|[^${s.all}])(joj|jov)`, "gi");
 	return e.replace(t, function(e, t, n) {
 		return t + f(n, u.jojJov, "latCyr");
 	});

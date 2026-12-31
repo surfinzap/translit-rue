@@ -70,7 +70,7 @@ export function mapDtnlDoubled(string) {
 export function mapSuperlative(string) {
   // prettier-ignore
   const re = new RegExp(
-    `(\\b)` +
+    `(^|[^${chars.all}])` +
     `(naj)` +
     `([${vowelsLowerCase.latin}])` +
     `([${chars.lowerCase}]+?)` +
@@ -105,7 +105,7 @@ export function mapSuperlative(string) {
 export function mapSoftVowelsSequence(string) {
   // prettier-ignore
   const re = new RegExp(
-    `(\\b)` +
+    `(^|[^${chars.all}])` +
     `((jo|ja|je|ji|ju){2,})`,
     "gi"
   );
@@ -147,7 +147,7 @@ export function mapSoftVowelsSequence(string) {
 export function mapSoftVowelAtWordStart(string) {
   // prettier-ignore
   const re = new RegExp(
-    `(\\b)` +
+    `(^|[^${chars.all}])` +
     `(j)` +
     `([aeiuyŷ])`,
     "gi"
@@ -203,7 +203,7 @@ export function mapSoftVowelAfterHardVowel(string) {
 export function mapJojJovBeginningWord(string) {
   // prettier-ignore
   const re = new RegExp(
-    `(\\b)` +
+    `(^|[^${chars.all}])` +
     `(joj|jov)`,
     "gi"
   );

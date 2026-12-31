@@ -8,6 +8,7 @@
 - Fixed `Jo` after an uppercase word (e.g. `BRAŇO Jo` gave `БРАНЁ Йо` instead of `БРАНЁ Ё`).
 - Fixed uppercase words written with a non-typographic apostrophe (e.g. `C'ILŶJ` gave `Ц'ІЛЫЙ` or `ЦьІЛЫЙ` instead of `ЦЇЛЫЙ`).
 - Fixed `Ňe`, `Ňo` and `Ňu` producing a Latin `H` instead of a Cyrillic `Н` (e.g. `Ňej` gave `Гєй` instead of `Нєй`)
+- Fixed an accented letter being treated as the start of a new word (e.g. `čjovha` gave `чёвга` instead of `чйовга`)
 
 ### 🔨 Maintenance
 - Test the distributed ES, CJS and UMD builds, not only the source

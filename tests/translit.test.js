@@ -84,6 +84,20 @@ describe("Case of single-letter words survives Lat → Cyr → Lat", () => {
   });
 });
 
+// made-up strings: an accented letter before “j” does not start a new word
+describe("No word boundary after an accented letter", () => {
+  for (const [latin, cyrillic] of [
+    ["čjovha", "чйовга"],
+    ["ČJOVHA", "ЧЙОВГА"],
+    ["čjojo", "чйоё"],
+    ["šnajatraktivňišŷj", "шнаятрактівнїшый"],
+  ]) {
+    it(`${latin} → ${cyrillic}`, () => {
+      expect(translit(latin, "latCyr")).toBe(cyrillic);
+    });
+  }
+});
+
 describe("Unsupported direction", () => {
   it("throws instead of returning the text unchanged", () => {
     expect(() => translit("Korovkŷ", "latcyr")).toThrow(

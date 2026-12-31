@@ -71,6 +71,7 @@ describe("(l→c, unit) Superlative transliteration:\n", () => {
     // false positive
     "najidž": "najidž",
     "najveksyj": "najveksyj", // naj followed by a consonant
+    "šnajatraktivňišŷj": "šnajatraktivňišŷj", // inside of a word, after an accented letter
   };
 
   Object.keys(testCase).forEach((key) => {
@@ -120,6 +121,9 @@ describe("(l→c, c→l, unit) consecutive soft vowels (ja, je, ji, jo, ju):\n",
     "їй": "їй",
     "ёй": "ёй",
     "юй": "юй",
+
+    // inside of a word, after an accented letter
+    "čjaja": "čjaja",
   };
 
   Object.keys(testCase).forEach((key) => {
@@ -157,6 +161,9 @@ describe("(l→c, c→l, unit) Ja, je, ji, jo, ju at the beginning of the word:\
     "každopadňi": "každopadňi",
     "zrivňovaty": "zrivňovaty",
     "čeľustnŷj": "čeľustnŷj",
+
+    // inside of a word, after an accented letter
+    "čja": "čja",
   };
 
   Object.keys(testCase).forEach((key) => {
@@ -420,6 +427,7 @@ describe("(l→c, unit) Words that begin with joj, jov:\n", () => {
     "jogurt": "jogurt",
     "svojoj": "svojoj", // joj inside of a word
     "Bardejov": "Bardejov",
+    "čjovha": "čjovha", // inside of a word, after an accented letter
   };
 
   Object.keys(testCase).forEach((key) => {
