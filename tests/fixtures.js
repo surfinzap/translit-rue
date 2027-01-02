@@ -152,6 +152,23 @@ export let words = {
   "Johanesburčan": "Йоганесбурчан",
   "jogurt": "йоґурт",
 
+  // йо after ne-, de- and in Ňujor-
+  "nejotovanŷj": "нейотованый",
+  "Nejotovanŷj": "Нейотованый",
+  "nejodovanŷj": "нейодованый",
+  "dejonizacija": "дейонізація",
+  "Dejonizacija": "Дейонізація",
+  "Ňujorčan": "Нюйорчан",
+  "Ňujorčanka": "Нюйорчанка",
+  "ňujor’skŷj": "нюйорьскый",
+  // false positives: ё after a vowel
+  "rajonizacija": "раёнізація",
+  "bujon": "буён",
+  "pejorativnŷj": "пеёратівный",
+  "klejovŷj": "клеёвый",
+  "najomnyk": "наёмник",
+  "prejidženŷj": "преїдженый",
+
   // consecutive soft vowels
   "jajaj": "яяй",
   "jajajaj": "яяяй",

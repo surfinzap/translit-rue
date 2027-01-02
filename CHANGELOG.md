@@ -23,6 +23,7 @@
 - Fixed `x` in the Latin text, as the Rusyn Latin alphabet has no `x` (e.g. `текст` gave `text` instead of `tekst`, `сінтаксіс` gave `sintaxis` instead of `sintaksis`, `текстї` gave `textji` instead of `teksťi`)
 - Fixed `x` typed in Latin words being left in the Cyrillic text (e.g. `luxus` gave `луxус` instead of `луксус`). A multiplication sign (`3 x 4`), an initial and Roman numerals (`XX`) keep their `x`
 - Fixed `jo` typed instead of `’o` after `ž`, `š`, `č`, `šč` (e.g. `Myžjo` gave `Мижйо` instead of `Мижё`, and `posudžjovaňa` gave `посуджйованя` instead of `посуджёваня`). The Latin output stays `’o` (`Мижё` gives `Myž’o`)
+- Fixed `jo` after `ne-`, `de-` and in `Ňujor-` in words where it stays `йо` (e.g. `nejotovanŷj` gave `неётованый` instead of `нейотованый`, `dejonizacija` gave `деёнізація` instead of `дейонізація`, and `Ňujorčan` gave `Нюёрчан` instead of `Нюйорчан`)
 
 ### 🔨 Maintenance
 - Test the distributed ES, CJS and UMD builds, not only the source

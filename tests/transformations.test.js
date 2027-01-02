@@ -339,6 +339,33 @@ describe("(l→c, unit) Ja, je, ji, jo, ju after a vowel:\n", () => {
   });
 });
 
+describe("(l→c, unit) jo after ne-, de- and in Ňujor-:\n", () => {
+  let testCase = {
+    "nejotovanŷj": "neйotovanŷj",
+    "Nejodovanŷj": "Neйodovanŷj",
+    "NEJODOVANŶJ": "NEЙODOVANŶJ",
+    "dejonizacija": "deйonizacija",
+    "Ňujorčan": "Ňuйorčan",
+    "ňujor’skŷj": "ňuйor’skŷj",
+    "ne nejotovanŷj": "ne neйotovanŷj",
+
+    // false positives
+    "nejojkaty": "nejojkaty",
+    "Bardejov": "Bardejov",
+    "klejovŷj": "klejovŷj",
+    "rajonizacija": "rajonizacija",
+    "najomnyk": "najomnyk",
+    "nejadrovŷj": "nejadrovŷj",
+    "prejidženŷj": "prejidženŷj",
+  };
+
+  Object.keys(testCase).forEach((key) => {
+    it(`${key} → ${testCase[key]}`, () => {
+      expect(latCyr.mapJoAfterPrefix(key)).toBe(testCase[key]);
+    });
+  });
+});
+
 describe("(c→l, unit) Ja, je, ji, jo, ju after a vowel:\n", () => {
   let testCase = {
     // the vowels before ja, je, ji, jo, ju are Cyrillic

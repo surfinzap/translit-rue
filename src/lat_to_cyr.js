@@ -159,6 +159,44 @@ export function mapSoftVowelAtWordStart(string) {
   });
 }
 
+/**
+  Transliterate the “j” of “jo” to “й” after ne-, de- and in Ňujor-
+
+  A word that begins with “йо” keeps it when something is put in front of it: йотованый → нейотованый, йонізація → дейонізація, Йорк → Нюйорчан.
+
+  Examples
+  nejotovanŷj → нейотованый
+  dejonizacija → дейонізація
+  Ňujorčan → Нюйорчан
+
+  Counterexamples
+  nejojkaty → неёйкати (joj, jov, jom, joho begin with “ё” also without the prefix)
+  Bardejov → Бардеёв (“de” is not at the beginning of the word)
+  najomnyk → наёмник (other prefixes are left out, native words have “ё” after them)
+  prejidženŷj → преїдженый (only “jo” is affected)
+
+  Context
+  Runs before mapSoftVowelAfterHardVowel, which converts every remaining “jo” after a vowel to “ё”.
+
+  @param {string} string - latin text for mapping
+  @returns {string} - text where the “j” of these words is “й”
+*/
+export function mapJoAfterPrefix(string) {
+  // prettier-ignore
+  const re = new RegExp(
+    `(^|[^${chars.all}])` +
+    `(ne|de|ňu(?=jor))` +
+    `(j)` +
+    `(?=o)` +
+    `(?!oj|ov|om|oho)`,
+    "gi"
+  );
+
+  return string.replace(re, function ($0, $1, $2, $3) {
+    return $1 + $2 + applyTranslitRule($3, mapping.singleChars, "latCyr");
+  });
+}
+
 /** 
   Transliterate ja, je, ji, jo, ju after a vowel (a, e, i, o, u, y, ŷ)
 
@@ -252,6 +290,7 @@ export function applyTransformations(string) {
     mapJojJovBeginningWord,
     mapSingleJo,
     mapSoftVowelAtWordStart,
+    mapJoAfterPrefix,
     mapSoftVowelAfterHardVowel,
     mapDtnlDoubled,
   ];
