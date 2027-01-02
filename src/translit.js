@@ -1,4 +1,8 @@
-import { normalizeApostrophes, normalizeHomoglyphs } from "./utils.js";
+import {
+  normalizeApostrophes,
+  normalizeHomoglyphs,
+  normalizeX,
+} from "./utils.js";
 import { processUpperCase } from "./upper_case.js";
 import * as latCyr from "./lat_to_cyr.js";
 import * as cyrLat from "./cyr_to_lat.js";
@@ -21,6 +25,8 @@ export function translit(string, direction) {
   if (direction === "latCyr") {
     // uppercase words are recognized with the normalized apostrophe only
     string = normalizeApostrophes(string);
+    // Roman numerals are recognized only while the whole word is still in Latin
+    string = normalizeX(string);
   }
   string = processUpperCase(string, direction);
 

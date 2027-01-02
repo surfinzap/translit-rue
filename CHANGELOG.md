@@ -19,6 +19,8 @@
 - Fixed `ъ` being left in the Latin text in the older spelling with `ъ` after `б` before `я`, `є`, `ё`, `ю` (e.g. `объєкт` gave `obъjekt` instead of `objekt`)
 - Fixed `ё` after `я`, `є`, `ё`, `ю` inside a word (e.g. `коляёвый` gave `koľa’ovŷj` instead of `koľajovŷj`)
 - Fixed superlatives with `’` in the stem (e.g. `najostr’išŷj` gave `наёстрїшый` instead of `найострїшый`)
+- Fixed `x` in the Latin text, as the Rusyn Latin alphabet has no `x` (e.g. `текст` gave `text` instead of `tekst`, `сінтаксіс` gave `sintaxis` instead of `sintaksis`, `текстї` gave `textji` instead of `teksťi`)
+- Fixed `x` typed in Latin words being left in the Cyrillic text (e.g. `luxus` gave `луxус` instead of `луксус`). A multiplication sign (`3 x 4`), an initial and Roman numerals (`XX`) keep their `x`
 
 ### 🔨 Maintenance
 - Test the distributed ES, CJS and UMD builds, not only the source

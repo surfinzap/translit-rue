@@ -1,4 +1,4 @@
-import { chars, mapping } from "./constants.js";
+import { chars, mapping, vowelsLowerCase } from "./constants.js";
 
 /** 
   Normalize apostrophes to the (8217) where they are part of a word: after c, s, r, z, ž (before any letter or at the end of the word) and before “o” at the beginning of the word
@@ -59,6 +59,73 @@ export function normalizeApostrophes(string) {
   );
 
   return string;
+}
+
+/**
+  Spell “x” in Latin words as “ks”
+
+  The Rusyn Latin alphabet has no “x”, foreign words are spelled with “ks”. People still type “x” out of habit from other languages.
+
+  Examples
+  taxi → taksi
+  luxus → luksus
+  Xantypa → Ksantypa
+  LUXUS → LUKSUS
+
+  Counterexamples
+  3 x 4, 4x, František X Šalda (standing alone: a multiplication sign, an initial)
+  12x3, 0xd (after a digit)
+  XIX, MMXXVII (Roman numerals)
+  XXL, XS (more than one “x” in a row, or no vowel after “x” at the beginning of the word)
+
+  Trade-off
+  “mix” is also the Roman numeral 1009, but it is read as the word.
+
+  @param {string} string - latin text
+  @returns {string} - latin text with “ks” instead of “x”
+*/
+export function normalizeX(string) {
+  // prettier-ignore
+  const wordRegex = new RegExp(
+    `(^|[^${chars.all}\\d])` +
+    `([${chars.all}]+)`,
+    "g"
+  );
+  // prettier-ignore
+  const romanNumeralRegex = new RegExp(
+    `^(?!mix$)` +
+    `m{0,3}` +
+    `(cm|cd|d?c{0,3})` +
+    `(xc|xl|l?x{0,3})` +
+    `(ix|iv|v?i{0,3})$`,
+    "i"
+  );
+  // prettier-ignore
+  const xRegex = new RegExp(
+    `(^(?=x[${vowelsLowerCase.latin}])|[^x])` +
+    `(x)` +
+    `(?!x)`,
+    "gi"
+  );
+  const upperCaseRegex = new RegExp(`[${chars.upperCase}]`);
+
+  return string.replace(wordRegex, ($0, before, word) => {
+    if (romanNumeralRegex.test(word)) {
+      return $0;
+    }
+
+    return (
+      before +
+      word.replace(xRegex, (match, previous, x, offset) => {
+        const next = word.charAt(offset + match.length);
+
+        if (x === "x") {
+          return previous + "ks";
+        }
+        return previous + (upperCaseRegex.test(previous + next) ? "KS" : "Ks");
+      })
+    );
+  });
 }
 
 /**

@@ -1,6 +1,6 @@
 /*!
  * Translit v4.0.0 (Rusyn transliteration)
- * Copyright 2014–2026 Braňo Šandala (https://brano.me)
+ * Copyright 2014–2027 Braňo Šandala (https://brano.me)
  *
  * app: https://tota.sk/translit
  * src: https://github.com/surfinzap/translit-rue
@@ -27,11 +27,7 @@ n = {
 	lowerCase: a,
 	upperCase: o,
 	all: a + o
-}, c = {
-	text: "текст",
-	taxi: "таксі",
-	jožk: "йожк"
-}, l = {};
+}, c = {}, l = {};
 for (let [e, t] of Object.entries(c)) {
 	let n = e.charAt(0).toUpperCase() + e.slice(1);
 	l[n] = t.charAt(0).toUpperCase() + t.slice(1);
@@ -556,7 +552,13 @@ function L(e, t) {
 			let n = (e.match(r) || []).length, a = (e.match(i) || []).length, o;
 			return t === "latCyr" ? o = a <= n ? "cyrLat" : "latCyr" : t === "cyrLat" && (o = a >= n ? "latCyr" : "cyrLat"), o === "latCyr" && (e = f(e, u.homoglyphsToCyrillic, "latCyr")), f(e, u.homoglyphs, o);
 		});
-	}(e, t), t === "latCyr" && (e = d(e)), e = function(e, t) {
+	}(e, t), t === "latCyr" && (e = d(e), e = function(e) {
+		let t = RegExp(`(^|[^${s.all}\\d])([${s.all}]+)`, "g"), r = /* @__PURE__ */ RegExp("^(?!mix$)m{0,3}(cm|cd|d?c{0,3})(xc|xl|l?x{0,3})(ix|iv|v?i{0,3})$", "i"), i = RegExp(`(^(?=x[${n.latin}])|[^x])(x)(?!x)`, "gi"), a = RegExp(`[${s.upperCase}]`);
+		return e.replace(t, (e, t, n) => r.test(n) ? e : t + n.replace(i, (e, t, r, i) => {
+			let o = n.charAt(i + e.length);
+			return r === "x" ? t + "ks" : t + (a.test(t + o) ? "KS" : "Ks");
+		}));
+	}(e)), e = function(e, t) {
 		let { applyTransformations: n } = t === "latCyr" ? p : S, r = (e) => n(e.toLowerCase()).toUpperCase(), i = "", a = 0;
 		for (let t of I(e, F(e))) {
 			let n = t.some((e) => e.isUpperCase && e.upperCaseCount > 1);

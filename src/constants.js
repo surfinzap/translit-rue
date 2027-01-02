@@ -24,11 +24,8 @@ export const chars = {
   all: allChars,
 };
 
-const exceptions = {
-  "text": "текст",
-  "taxi": "таксі",
-  "jožk": "йожк",
-};
+// words with irregular spelling, lower case only; none are known at the moment
+const exceptions = {};
 
 const exceptionsCapitalized = {};
 

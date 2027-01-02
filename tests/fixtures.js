@@ -67,14 +67,21 @@ export let words = {
   "Chlopci": "Хлопці",
   "chyža": "хижа",
 
-  // exceptions
-  "text Text": "текст Текст",
-  "Text text": "Текст текст",
-  "text": "текст",
-  "textovŷj": "текстовый",
-  "Textovŷj": "Текстовый",
-  "taxi": "таксі",
-  "Taxi": "Таксі",
+  // foreign words with “ks”, also often typed with “x”
+  "tekst Tekst": "текст Текст",
+  "Tekst tekst": "Текст текст",
+  "tekst": "текст",
+  "teksťi": "текстї",
+  "tekstovŷj": "текстовый",
+  "Tekstovŷj": "Текстовый",
+  "taksi": "таксі",
+  "Taksi": "Таксі",
+  "taksacija": "таксація",
+  "sintaksis": "сінтаксіс",
+  "leksika": "лексіка",
+  "luksus": "луксус",
+
+  // йо at the beginning of a word
   "Jožko": "Йожко",
   "Jožkovomu": "Йожковому",
 

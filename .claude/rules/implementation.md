@@ -23,7 +23,7 @@ Whether a Rusyn word is spelled correctly is the owner's call. Do not invent wor
 | A rule that depends on the neighbouring letters, Latin → Cyrillic | a `map…()` function in `src/lat_to_cyr.js` |
 | The same, Cyrillic → Latin | a `map…()` function in `src/cyr_to_lat.js` |
 | Uppercase words | `src/upper_case.js` |
-| Apostrophes in the input, how lookalike letters are repaired | `src/utils.js` |
+| Apostrophes and `x` in the input, how lookalike letters are repaired | `src/utils.js` |
 | A pair of lookalike letters | `homoglyphs` in `src/constants.js`; `homoglyphsToCyrillic` when the Latin letter is not in the Rusyn alphabet |
 | Letters that count as part of a word | `chars` in `src/constants.js` |
 
@@ -35,7 +35,7 @@ Read it in `translit()` and in `applyTransformations()` of each direction. The i
 
 - A rule sees the output of the rules before it, so its input is already partly converted. A letter converted too early hides it from the rule that needed it.
 - `applyTranslitRule()` applies the entries of a mapping in the order they are written, so within one mapping a longer group goes before its part.
-- Entries in `exceptions` match anywhere in a word, not only whole words: `text` also converts `kontext`.
+- Entries in `exceptions` match anywhere in a word, not only whole words: an entry `text` would also convert `kontext`.
 
 ## Writing tests
 

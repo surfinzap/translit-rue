@@ -1,7 +1,11 @@
 import { describe, expect, it } from "vitest";
 import { translit } from "../src/translit.js";
 import { mapObjectToUpperCase, mapArrayToUpperCase } from "./fixtures.js";
-import { normalizeApostrophes, normalizeHomoglyphs } from "../src/utils.js";
+import {
+  normalizeApostrophes,
+  normalizeHomoglyphs,
+  normalizeX,
+} from "../src/utils.js";
 
 describe("(unit) Normalize apostrophes:\n", () => {
   const accentChars = ["'", "’", "ʼ", "‘", "‛", "´", "`", "′"];
@@ -364,6 +368,74 @@ describe("(l→c) Cyrillic ё in a Latin word doesn’t become a Latin ë:\n", (
       expect(normalizeHomoglyphs(input, "latCyr")).toBe(input);
       expect(normalizeHomoglyphs(input, "cyrLat")).toBe(input);
       expect(translit(input, "latCyr")).toBe(expected);
+    });
+  }
+});
+
+describe("(unit) Spell x in words as ks:\n", () => {
+  for (const [input, expected] of [
+    ["taxi", "taksi"],
+    ["luxus", "luksus"],
+    ["Xantypa", "Ksantypa"],
+    ["XANTYPA", "KSANTYPA"],
+    ["LUXUS", "LUKSUS"],
+    ["Alex", "Aleks"],
+    ["taxi, taxi", "taksi, taksi"],
+
+    // numeral letters only, but not a numeral
+    ["mix", "miks"],
+    ["MIX", "MIKS"],
+    ["mixiv", "miksiv"],
+  ]) {
+    it(`${input} → ${expected}`, () => {
+      expect(normalizeX(input)).toBe(expected);
+    });
+  }
+
+  for (const input of [
+    // multiplication sign
+    "5 x 4 x 3",
+    "5 X 4",
+    "5″ x 4″",
+    "5 mm x 5 mm",
+    "5cm x 5cm",
+    "š x v x h",
+    "žena x žena",
+    "4 x object",
+    "4x object",
+    "4X žena",
+    "12x3",
+    "12″x3″",
+
+    // after a digit
+    "4xenographs",
+    "0xd",
+
+    // initial, single letter, ISBN
+    "František X Šalda",
+    "F. X. Šalda",
+    "X-rated",
+    "0-9752298-0-X",
+
+    // Roman numerals
+    "X. ročník",
+    "XX. storočie",
+    "IX",
+    "XIX",
+    "XIV",
+    "XL",
+    "XC",
+    "LXXX",
+    "MCMXCIX",
+    "MMXXVII",
+    "xii",
+
+    // sizes
+    "XS",
+    "XXL",
+  ]) {
+    it(`shouldn’t change ${input}`, () => {
+      expect(normalizeX(input)).toBe(input);
     });
   }
 });

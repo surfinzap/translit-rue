@@ -247,6 +247,50 @@ describe("Capital ’O outside of an uppercase word", () => {
   });
 });
 
+describe("x in Latin words", () => {
+  for (const [input, cyrillic, latin] of [
+    ["text", "текст", "tekst"],
+    ["Text text", "Текст текст", "Tekst tekst"],
+    ["textovŷj", "текстовый", "tekstovŷj"],
+    ["kontext", "контекст", "kontekst"],
+    ["taxi", "таксі", "taksi"],
+    ["Taxi", "Таксі", "Taksi"],
+    ["taxacija", "таксація", "taksacija"],
+    ["sintaxis", "сінтаксіс", "sintaksis"],
+    ["luxus", "луксус", "luksus"],
+    ["mixer", "міксер", "mikser"],
+    ["Xantypa", "Ксантипа", "Ksantypa"],
+  ]) {
+    it(`${input} → ${cyrillic} → ${latin}`, () => {
+      expect(translit(input, "latCyr")).toBe(cyrillic);
+      expect(translit(cyrillic, "cyrLat")).toBe(latin);
+    });
+    it(`${input.toUpperCase()} → ${cyrillic.toUpperCase()}`, () => {
+      expect(translit(input.toUpperCase(), "latCyr")).toBe(
+        cyrillic.toUpperCase(),
+      );
+    });
+  }
+
+  // the other letters of a numeral are still converted, only “x” is left alone
+  for (const [input, expected] of [
+    ["3 x 4", "3 x 4"],
+    ["4X", "4X"],
+    ["12x3", "12x3"],
+    ["XX. ", "XX. "],
+    ["X", "X"],
+    ["XIX", "XІX"],
+  ]) {
+    it(`keeps x in ${input}`, () => {
+      expect(translit(input, "latCyr")).toBe(expected);
+    });
+  }
+
+  it("keeps a Latin x typed in a Cyrillic word as х", () => {
+    expect(translit("xижа", "latCyr")).toBe("хижа");
+  });
+});
+
 describe("Unsupported direction", () => {
   it("throws instead of returning the text unchanged", () => {
     expect(() => translit("Korovkŷ", "latcyr")).toThrow(
