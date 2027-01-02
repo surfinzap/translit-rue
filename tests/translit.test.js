@@ -253,6 +253,8 @@ describe("x in Latin words", () => {
     ["Text text", "Текст текст", "Tekst tekst"],
     ["textovŷj", "текстовый", "tekstovŷj"],
     ["kontext", "контекст", "kontekst"],
+    ["texťi", "текстї", "teksťi"],
+    ["kontexťi", "контекстї", "konteksťi"],
     ["taxi", "таксі", "taksi"],
     ["Taxi", "Таксі", "Taksi"],
     ["taxacija", "таксація", "taksacija"],
