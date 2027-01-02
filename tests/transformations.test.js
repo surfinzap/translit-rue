@@ -9,18 +9,24 @@ describe("(l→c, unit) Superlative transliteration:\n", () => {
     "najelegantňišŷj": "найelegantňišŷj",
     "najinteligentňišŷj": "найinteligentňišŷj",
     "najužasňišŷj": "найužasňišŷj",
+    "najostr’išŷj": "найostr’išŷj",
+    "najostr’iše": "найostr’iše",
 
     // Title Case
     "Najatraktivňišŷj": "Найatraktivňišŷj",
     "Najelegantňišŷj": "Найelegantňišŷj",
     "Najinteligentňišŷj": "Найinteligentňišŷj",
     "Najužasňišŷj": "Найužasňišŷj",
+    "Najostr’išŷj": "Найostr’išŷj",
+    "Najostr’iše": "Найostr’iše",
 
     // upper case
     "NAJATRAKTIVŇIŠŶJ": "НАЙATRAKTIVŇIŠŶJ",
     "NAJELEGANTŇIŠŶJ": "НАЙELEGANTŇIŠŶJ",
     "NAJINTELIGENTŇIŠŶJ": "НАЙINTELIGENTŇIŠŶJ",
     "NAJUŽASŇIŠŶJ": "НАЙUŽASŇIŠŶJ",
+    "NAJOSTR’IŠŶJ": "НАЙOSTR’IŠŶJ",
+    "NAJOSTR’IŠE": "НАЙOSTR’IŠE",
 
     // inflection
     "najobľubleňišŷj": "найobľubleňišŷj",
@@ -70,14 +76,15 @@ describe("(l→c, unit) Superlative transliteration:\n", () => {
 
     // false positive
     "najidž": "najidž",
-    "najveksyj": "najveksyj", //naj following a consonant
+    "najveksyj": "najveksyj", // naj followed by a consonant
+    "šnajatraktivňišŷj": "šnajatraktivňišŷj", // inside of a word, after an accented letter
   };
 
   Object.keys(testCase).forEach((key) => {
-    it("Latin → Cyrillic:\n", () => {
+    it(`Latin → Cyrillic: ${key}`, () => {
       expect(latCyr.mapSuperlative(key)).toBe(testCase[key]);
     });
-    it("Cyrillic → Cyrillic (no change):\n", () => {
+    it(`Cyrillic → Cyrillic (no change): ${testCase[key]}`, () => {
       expect(latCyr.mapSuperlative(testCase[key])).toBe(testCase[key]);
     });
   });
@@ -109,7 +116,7 @@ describe("(l→c, c→l, unit) consecutive soft vowels (ja, je, ji, jo, ju):\n",
     "Jujuj": "Ююj",
     "Jujujuj": "Юююj",
 
-    //false positives for unit test
+    // false positives for unit test
     "jaj": "jaj",
     "jej": "jej",
     "jij": "jij",
@@ -120,19 +127,22 @@ describe("(l→c, c→l, unit) consecutive soft vowels (ja, je, ji, jo, ju):\n",
     "їй": "їй",
     "ёй": "ёй",
     "юй": "юй",
+
+    // inside of a word, after an accented letter
+    "čjaja": "čjaja",
   };
 
   Object.keys(testCase).forEach((key) => {
-    it("Latin → Cyrillic:\n", () => {
+    it(`Latin → Cyrillic: ${key}`, () => {
       expect(latCyr.mapSoftVowelsSequence(key)).toBe(testCase[key]);
     });
-    it("Latin → Latin (no change):\n", () => {
+    it(`Latin → Latin (no change): ${key}`, () => {
       expect(cyrLat.mapSoftVowelsSequence(key)).toBe(key);
     });
-    it("Cyrillic → Latin:\n", () => {
+    it(`Cyrillic → Latin: ${testCase[key]}`, () => {
       expect(cyrLat.mapSoftVowelsSequence(testCase[key])).toBe(key);
     });
-    it("Cyrillic → Cyrillic (no change):\n", () => {
+    it(`Cyrillic → Cyrillic (no change): ${testCase[key]}`, () => {
       expect(latCyr.mapSoftVowelsSequence(testCase[key])).toBe(testCase[key]);
     });
   });
@@ -157,19 +167,22 @@ describe("(l→c, c→l, unit) Ja, je, ji, jo, ju at the beginning of the word:\
     "každopadňi": "každopadňi",
     "zrivňovaty": "zrivňovaty",
     "čeľustnŷj": "čeľustnŷj",
+
+    // inside of a word, after an accented letter
+    "čja": "čja",
   };
 
   Object.keys(testCase).forEach((key) => {
-    it("Latin → Cyrillic:\n", () => {
+    it(`Latin → Cyrillic: ${key}`, () => {
       expect(latCyr.mapSoftVowelAtWordStart(key)).toBe(testCase[key]);
     });
-    it("Latin → Latin (no change):\n", () => {
+    it(`Latin → Latin (no change): ${key}`, () => {
       expect(cyrLat.mapSoftVowelAtWordStart(key)).toBe(key);
     });
-    it("Cyrillic → Latin:\n", () => {
+    it(`Cyrillic → Latin: ${testCase[key]}`, () => {
       expect(cyrLat.mapSoftVowelAtWordStart(testCase[key])).toBe(key);
     });
-    it("Cyrillic → Cyrillic (no change):\n", () => {
+    it(`Cyrillic → Cyrillic (no change): ${testCase[key]}`, () => {
       expect(latCyr.mapSoftVowelAtWordStart(testCase[key])).toBe(testCase[key]);
     });
   });
@@ -208,15 +221,15 @@ describe("(l→c, unit) Consolidate letter group (ďď | ťť | ňň | ľľ) fol
     "bulla": "bulla",
     "Tallin": "Tallin",
 
-    //false positive, mix of d-t-n-l
+    // false positive, mix of d-t-n-l
     "odťikaty": "odťikaty",
   };
 
   Object.keys(testCase).forEach((key) => {
-    it("Latin → Cyrillic:\n", () => {
+    it(`Latin → Cyrillic: ${key}`, () => {
       expect(latCyr.mapDtnlDoubled(key)).toBe(testCase[key]);
     });
-    it("Cyrillic → Cyrillic (no change):\n", () => {
+    it(`Cyrillic → Cyrillic (no change): ${testCase[key]}`, () => {
       expect(latCyr.mapDtnlDoubled(testCase[key])).toBe(testCase[key]);
     });
   });
@@ -227,7 +240,7 @@ describe("(c→l, unit) Consolidate letter group (дд | тт | нн | лл) fol
     // matches
     "оďдїлена": "оддїлена",
     "жиťтя": "життя",
-    "рaňнїй": "рaннїй",
+    "раňнїй": "раннїй",
     "Осїňнє": "Осїннє",
     "Ľлють": "Ллють",
     "Ľляти": "Лляти",
@@ -240,34 +253,34 @@ describe("(c→l, unit) Consolidate letter group (дд | тт | нн | лл) fol
     // false positives, no accents on dtnl
     "оддыхли": "оддыхли",
     "піддати": "піддати",
-    "наддерaти": "наддерaти",
-    "наддoбати": "наддoбати",
-    "наддунaйскый": "наддунaйскый",
+    "наддерати": "наддерати",
+    "наддобати": "наддобати",
+    "наддунайскый": "наддунайскый",
     "Латта": "Латта",
-    "алеґрeтто": "алеґрeтто",
+    "алеґретто": "алеґретто",
     "мотто": "мотто",
-    "Роттердaм": "Роттердaм",
+    "Роттердам": "Роттердам",
     "неперестанно": "неперестанно",
     "каждоденный": "каждоденный",
-    "Гумeнне": "Гумeнне",
+    "Гуменне": "Гуменне",
     "булла": "булла",
-    "Тaллін": "Тaллін",
+    "Таллін": "Таллін",
 
-    //false positive, mix of d-t-n-l
-    "одтїкaти": "одтїкaти",
+    // false positive, mix of d-t-n-l
+    "одтїкати": "одтїкати",
   };
 
   Object.keys(testCase).forEach((key) => {
-    it("Cyrillic → Latin :\n", () => {
+    it(`Cyrillic → Latin: ${testCase[key]}`, () => {
       expect(cyrLat.mapDtnlDoubled(testCase[key])).toBe(key);
     });
-    it("Latin → Latin (no change):\n", () => {
+    it(`Latin → Latin (no change): ${key}`, () => {
       expect(cyrLat.mapDtnlDoubled(key)).toBe(key);
     });
   });
 });
 
-describe("(l→c, unit) Ja, je, ji, jo, ju before a vowel:\n", () => {
+describe("(l→c, unit) Ja, je, ji, jo, ju after a vowel:\n", () => {
   let testCase = {
     "bajusatŷj": "baюsatŷj",
     "Bajerivc’i": "Baєrivc’i",
@@ -315,10 +328,10 @@ describe("(l→c, unit) Ja, je, ji, jo, ju before a vowel:\n", () => {
   };
 
   Object.keys(testCase).forEach((key) => {
-    it("Latin → Cyrillic:\n", () => {
+    it(`Latin → Cyrillic: ${key}`, () => {
       expect(latCyr.mapSoftVowelAfterHardVowel(key)).toBe(testCase[key]);
     });
-    it("Cyrillic → Cyrillic (no change):\n", () => {
+    it(`Cyrillic → Cyrillic (no change): ${testCase[key]}`, () => {
       expect(latCyr.mapSoftVowelAfterHardVowel(testCase[key])).toBe(
         testCase[key],
       );
@@ -326,9 +339,36 @@ describe("(l→c, unit) Ja, je, ji, jo, ju before a vowel:\n", () => {
   });
 });
 
-describe("(c→l, unit) Ja, je, ji, jo, ju before a vowel:\n", () => {
+describe("(l→c, unit) jo after ne-, de- and in Ňujor-:\n", () => {
   let testCase = {
-    // there are cyrillic vowels before ja, je,...
+    "nejotovanŷj": "neйotovanŷj",
+    "Nejodovanŷj": "Neйodovanŷj",
+    "NEJODOVANŶJ": "NEЙODOVANŶJ",
+    "dejonizacija": "deйonizacija",
+    "Ňujorčan": "Ňuйorčan",
+    "ňujor’skŷj": "ňuйor’skŷj",
+    "ne nejotovanŷj": "ne neйotovanŷj",
+
+    // false positives
+    "nejojkaty": "nejojkaty",
+    "Bardejov": "Bardejov",
+    "klejovŷj": "klejovŷj",
+    "rajonizacija": "rajonizacija",
+    "najomnyk": "najomnyk",
+    "nejadrovŷj": "nejadrovŷj",
+    "prejidženŷj": "prejidženŷj",
+  };
+
+  Object.keys(testCase).forEach((key) => {
+    it(`${key} → ${testCase[key]}`, () => {
+      expect(latCyr.mapJoAfterPrefix(key)).toBe(testCase[key]);
+    });
+  });
+});
+
+describe("(c→l, unit) Ja, je, ji, jo, ju after a vowel:\n", () => {
+  let testCase = {
+    // the vowels before ja, je, ji, jo, ju are Cyrillic
 
     "bаjusatŷj": "bаюsatŷj",
     "Bаjerivc’i": "Bаєrivc’i",
@@ -375,14 +415,18 @@ describe("(c→l, unit) Ja, je, ji, jo, ju before a vowel:\n", () => {
     "Bardеjov": "Bardеёv",
 
     "naďїjov": "naďїёv",
+
+    // after a soft vowel
+    "kolяjovŷj": "kolяёvŷj",
+    "budєjovic’kŷj": "budєёvic’kŷj",
   };
 
   Object.keys(testCase).forEach((key) => {
-    it("Cyrillic → Latin:\n", () => {
-      expect(cyrLat.mapSoftVowelAfterHardVowel(testCase[key])).toBe(key);
+    it(`Cyrillic → Latin: ${testCase[key]}`, () => {
+      expect(cyrLat.mapSoftVowelAfterVowel(testCase[key])).toBe(key);
     });
-    it("Latin → Latin (no change):\n", () => {
-      expect(cyrLat.mapSoftVowelAfterHardVowel(key)).toBe(key);
+    it(`Latin → Latin (no change): ${key}`, () => {
+      expect(cyrLat.mapSoftVowelAfterVowel(key)).toBe(key);
     });
   });
 });
@@ -403,4 +447,32 @@ describe("(l→c, unit) Standalone jo boundaries:\n", () => {
       expect(latCyr.mapSingleJo(input)).toBe(expected);
     });
   }
+});
+
+describe("(l→c, unit) Words that begin with joj, jov:\n", () => {
+  const testCase = {
+    "joj": "ёй",
+    "jojkaňa": "ёйkaňa",
+    "jov": "ёв",
+    "jovha": "ёвha",
+    "Jojk": "Ёйk",
+    "Jovsag": "Ёвsag",
+    "o-jo-joj": "o-jo-ёй",
+
+    // false positives
+    "jo": "jo",
+    "jogurt": "jogurt",
+    "svojoj": "svojoj", // joj inside of a word
+    "Bardejov": "Bardejov",
+    "čjovha": "čjovha", // inside of a word, after an accented letter
+  };
+
+  Object.keys(testCase).forEach((key) => {
+    it(`Latin → Cyrillic: ${key}`, () => {
+      expect(latCyr.mapJojJovBeginningWord(key)).toBe(testCase[key]);
+    });
+    it(`Cyrillic → Cyrillic (no change): ${testCase[key]}`, () => {
+      expect(latCyr.mapJojJovBeginningWord(testCase[key])).toBe(testCase[key]);
+    });
+  });
 });

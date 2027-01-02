@@ -49,3 +49,6 @@ Temporary Items
 
 # Libraries
 node_modules/
+
+# Temp
+temp/

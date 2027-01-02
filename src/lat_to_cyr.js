@@ -14,27 +14,29 @@ import { applyTranslitRule, normalizeApostrophes } from "./utils.js";
   Examples
   oďďilena → оддїлена
   žyťťa → життя
-  raňňij → рaннїй
+  raňňij → раннїй
   ľľaty → лляти
 
   Counterexamples (unaccented dd, tt, nn, ll)
-  naddunajskŷj → наддунaйскый
+  naddunajskŷj → наддунайскый
   motto → мотто
-  Humenne → Гумeнне
-  Tallin → Тaллін
+  Humenne → Гуменне
+  Tallin → Таллін
 
   Counterexamples (combination of letters, e.g d–t)
-  odťikaty → одтїкaти
+  odťikaty → одтїкати
 
   @param {string} string - input text for mapping
   @returns {string} - where the first (ď|ť|ň|ľ) of the group is transliterated to its cyrillic equivalent, omitting the soft character “ь”
 */
 export function mapDtnlDoubled(string) {
-  let pattern =
-    "(?<dtnl>[ďťňľ])" + // <dtnl> is capturing group name
-    "(\\k<dtnl>)" + // match the same char as in previous match
-    "([aeiou])";
-  let re = new RegExp(pattern, "gi");
+  // prettier-ignore
+  const re = new RegExp(
+    `(?<dtnl>[ďťňľ])` +
+    `(\\k<dtnl>)` +
+    `([aeiou])`,
+    "gi"
+  );
 
   return string.replace(re, function ($0, $1, $2, $3) {
     return applyTranslitRule($1, mapping.dtnlDoubled, "latCyr") + $2 + $3;
@@ -51,29 +53,31 @@ export function mapDtnlDoubled(string) {
   jo → ё
   ju → ю
   
-  However, when "j" + "vowel" is in place where you could hyphenate a word, 
-  then you translitate "j" + "vowel" to "й" + "vowel" and vice versa.
-  
+  However, when "j" + "vowel" is in place where you could hyphenate a word, then you transliterate "j" + "vowel" to "й" + "vowel" and vice versa.
+
   Examples
   "najatraktivňišŷj" → "найатрактівнїшый"
+  "najostr’išŷj" → "найострїшый"
 
   Counterexamples
-  "najidž" → "наїдж"
+  "najidž" → "наїдж" (no superlative suffix)
 
   Algorithm
-  match all words beginning with naj, following with a vowel and not ending with any of superlative suffixes
+  match all words that begin with naj, continue with a vowel and contain one of the superlative suffixes later in the word
 
   @param {string} string - input text for mapping
   @returns {string} - where all words that begin with "naj|Naj|NAJ" followed by a vowel will be transliterated to "най|Най|НАЙ"
 */
 export function mapSuperlative(string) {
-  let pattern =
-    `(\\b)` +
+  // prettier-ignore
+  const re = new RegExp(
+    `(^|[^${chars.all}])` +
     `(naj)` +
     `([${vowelsLowerCase.latin}])` +
-    `([${chars.lowerCase}]+?)` +
-    `(šŷj|šoho|šomu|šim|šŷm|šŷ|šŷch|šŷma|ša|šoj|šij|šu|šov|še)`;
-  let re = new RegExp(pattern, "gi");
+    `([${chars.lowerCase}’]+?)` +
+    `(šŷj|šoho|šomu|šim|šŷm|šŷ|šŷch|šŷma|ša|šoj|šij|šu|šov|še)`,
+    "gi"
+  );
 
   return string.replace(re, function ($0, $1, $2, $3, $4, $5) {
     return (
@@ -100,8 +104,12 @@ export function mapSuperlative(string) {
   @returns {string} - cyrillic text with mapped ja, je, ji, jo, ju
 */
 export function mapSoftVowelsSequence(string) {
-  let pattern = "(\\b)" + "((jo|ja|je|ji|ju){2,})";
-  let re = new RegExp(pattern, "gi");
+  // prettier-ignore
+  const re = new RegExp(
+    `(^|[^${chars.all}])` +
+    `((jo|ja|je|ji|ju){2,})`,
+    "gi"
+  );
 
   return string.replace(re, function ($0, $1, $2) {
     return $1 + applyTranslitRule($2, mapping.softVowels, "latCyr");
@@ -112,63 +120,105 @@ export function mapSoftVowelsSequence(string) {
   Transliterate ja, je, ji, ju at the beginning of the word
 
   Transliteration rules:
-  ja ↔ я
-  je ↔ є
-  ji ↔ ї
-  ju ↔ ю
-  
-  Exception
-  jo ↔ ё
-  We don’t map “jo” here as it a special case handled in separate functions:
-  - mapSoftVowelsSequence
-  - applyTranslitRule(string, exceptions, direction)
-  - mapJojJovBeginningWord
+  ja → я
+  je → є
+  ji → ї
+  ju → ю
 
+  Exception
+  The majority of words that begin with “jo” are spelled with “йо”, so “jo” is not mapped here. The words spelled with “ё” are handled in:
+  - mapSoftVowelsSequence
+  - mapJojJovBeginningWord
+  - mapSingleJo
+  - mapping.johoJomu
 
   Examples
-  jabčanka ↔ ябчaнка
-  jedenastka ↔ єденастка
-  jidnaňa ↔ їднaня
-  joho ↔ ёгo
-  o-jo-joj ↔ о-ё-ёй
-  jubilant ↔ юбілaнт
-    
+  jabčanka → ябчанка
+  jedenastka → єденастка
+  jidnaňa → їднаня
+  jubilant → юбілант
+
   Counterexamples
-  jedenadc’atŷj ↔ єденадцятый (ja in the middle)
-  každopadňi ↔ каждопаднї
-  zrivňovaty ↔ зрiвнёвати
-  čeľustnŷj ↔ чeлюстный
+  jogurt → йоґурт (jo, see Exception)
+  hajik → гаїк (inside of a word, see mapSoftVowelAfterHardVowel)
 
   @param {string} string - latin text for mapping
-  @returns {string} - cyrillic text with mapped ja, je, ji, jo, ju
+  @returns {string} - cyrillic text with mapped ja, je, ji, ju
 */
 export function mapSoftVowelAtWordStart(string) {
-  let pattern = "(\\b)" + "(j)" + "([aeiuyŷ])";
-  let re = new RegExp(pattern, "gi");
+  // prettier-ignore
+  const re = new RegExp(
+    `(^|[^${chars.all}])` +
+    `(j)` +
+    `([aeiuyŷ])`,
+    "gi"
+  );
 
   return string.replace(re, function ($0, $1, $2, $3) {
     return $1 + applyTranslitRule($2 + $3, mapping.softVowels, "latCyr");
   });
 }
 
-/** 
-  Transliterate ja, je, ji, jo, ju before a vowel (a, e, i, o, u, y, ŷ)
+/**
+  Transliterate the “j” of “jo” to “й” after ne-, de- and in Ňujor-
+
+  A word that begins with “йо” keeps it when something is put in front of it: йотованый → нейотованый, йонізація → дейонізація, Йорк → Нюйорчан.
 
   Examples
-  bajusatŷj	↔ баюсaтый
-  akciji ↔ aкції
-  čornyjova ↔ чорниёвa
+  nejotovanŷj → нейотованый
+  dejonizacija → дейонізація
+  Ňujorčan → Нюйорчан
+
+  Counterexamples
+  nejojkaty → неёйкати (joj, jov, jom, joho begin with “ё” also without the prefix)
+  Bardejov → Бардеёв (“de” is not at the beginning of the word)
+  najomnyk → наёмник (other prefixes are left out, native words have “ё” after them)
+  prejidženŷj → преїдженый (only “jo” is affected)
+
+  Context
+  Runs before mapSoftVowelAfterHardVowel, which converts every remaining “jo” after a vowel to “ё”.
+
+  @param {string} string - latin text for mapping
+  @returns {string} - text where the “j” of these words is “й”
+*/
+export function mapJoAfterPrefix(string) {
+  // prettier-ignore
+  const re = new RegExp(
+    `(^|[^${chars.all}])` +
+    `(ne|de|ňu(?=jor))` +
+    `(j)` +
+    `(?=o)` +
+    `(?!oj|ov|om|oho)`,
+    "gi"
+  );
+
+  return string.replace(re, function ($0, $1, $2, $3) {
+    return $1 + $2 + applyTranslitRule($3, mapping.singleChars, "latCyr");
+  });
+}
+
+/** 
+  Transliterate ja, je, ji, jo, ju after a vowel (a, e, i, o, u, y, ŷ)
+
+  Examples
+  bajusatŷj	↔ баюсатый
+  akciji ↔ акції
+  čornyjova ↔ чорниёва
   oklejuju ↔ оклеюю
   svojoj ↔ своёй
-  šŷje ↔ šŷje
-  ujidaty ↔ уїдaти
+  šŷje ↔ шыє
+  ujidaty ↔ уїдати
 
   @param {string} string - latin text for mapping
   @returns {string} - cyrillic text with mapped ja, je, ji, jo, ju
 */
 export function mapSoftVowelAfterHardVowel(string) {
-  let pattern = "([" + vowelsLowerCase.latin + "])" + "(ja|je|ji|jo|ju)";
-  let re = new RegExp(pattern, "gi");
+  // prettier-ignore
+  const re = new RegExp(
+    `([${vowelsLowerCase.latin}])` +
+    `(ja|je|ji|jo|ju)`,
+    "gi"
+  );
 
   return string.replace(re, function ($0, $1, $2) {
     return $1 + applyTranslitRule($2, mapping.softVowels, "latCyr");
@@ -179,15 +229,23 @@ export function mapSoftVowelAfterHardVowel(string) {
   Transliterate words that begin with joj-, jov- from latin to cyrillic
 
   Transliteration rules:
+  joj → ёй
+  jov → ёв
+
+  Examples
   jojkaňa → ёйканя
-  Jovha → Ёвга 
+  Jovha → Ёвга
 
   @param {string} string - latin text for mapping
-  @returns {string} - cyrillic text with mapped joj-, jov- 
+  @returns {string} - cyrillic text with mapped joj-, jov-
 */
 export function mapJojJovBeginningWord(string) {
-  let pattern = "(\\b)" + "(joj|jov)";
-  let re = new RegExp(pattern, "gi");
+  // prettier-ignore
+  const re = new RegExp(
+    `(^|[^${chars.all}])` +
+    `(joj|jov)`,
+    "gi"
+  );
 
   return string.replace(re, function ($0, $1, $2) {
     return $1 + applyTranslitRule($2, mapping.jojJov, "latCyr");
@@ -205,9 +263,13 @@ export function mapJojJovBeginningWord(string) {
   @returns {string} - cyrillic text with mapped jo 
 */
 export function mapSingleJo(string) {
-  let pattern =
-    "(^|[^" + chars.all + "])" + "(jo)" + "(?=[^" + chars.all + "]|$)";
-  let re = new RegExp(pattern, "gi");
+  // prettier-ignore
+  const re = new RegExp(
+    `(^|[^${chars.all}])` +
+    `(jo)` +
+    `(?=[^${chars.all}]|$)`,
+    "gi"
+  );
 
   return string.replace(re, function ($0, $1, $2) {
     return $1 + applyTranslitRule($2, mapping.softVowels, "latCyr");
@@ -228,6 +290,7 @@ export function applyTransformations(string) {
     mapJojJovBeginningWord,
     mapSingleJo,
     mapSoftVowelAtWordStart,
+    mapJoAfterPrefix,
     mapSoftVowelAfterHardVowel,
     mapDtnlDoubled,
   ];
@@ -237,6 +300,7 @@ export function applyTransformations(string) {
     mapping.exceptions,
     mapping.dtnlVowel,
     mapping.johoJomu,
+    mapping.joAfterSibilants,
     mapping.hardConsonants,
     mapping.dtnlAtWordEnd,
     mapping.digraphs,

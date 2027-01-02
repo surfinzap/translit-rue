@@ -2,21 +2,23 @@ import { chars } from "./constants.js";
 import * as latCyr from "./lat_to_cyr.js";
 import * as cyrLat from "./cyr_to_lat.js";
 
-const UPPER = "[" + chars.upperCase + "]";
-const LOWER = "[" + chars.lowerCase + "]";
+const UPPER = `[${chars.upperCase}]`;
+const LOWER = `[${chars.lowerCase}]`;
 
-const wordRegex = new RegExp("[" + chars.all + "’]+", "g");
+const wordRegex = new RegExp(`[${chars.all}’]+`, "g");
 const upperCaseLetterRegex = new RegExp(UPPER, "g");
 const lowerCaseLetterRegex = new RegExp(LOWER);
 
 // words separated by exactly one of these characters share their uppercase context
 const connectorRegex = /^[-–—\s]$/;
 
-// two or more uppercase letters inside of a mixed-case word, e.g. “JAČ” in “JAČko”;
-// the last uppercase letter before a lowercase one belongs to the lowercase part
+// two or more uppercase letters inside of a mixed-case word, e.g. “JAČ” in “JAČko”; the last uppercase letter before a lowercase one belongs to the lowercase part, because it may start a title case pair (Ch → Х, Ja → Я) that the regular transliteration converts afterwards
+// prettier-ignore
 const upperCaseSegmentRegex = new RegExp(
-  UPPER + "’?" + UPPER + "[" + chars.upperCase + "’]*" + "(?!" + LOWER + ")",
-  "g",
+  `${UPPER}’?${UPPER}` +
+  `[${chars.upperCase}’]*` +
+  `(?!${LOWER})`,
+  "g"
 );
 
 /**
@@ -68,23 +70,21 @@ function groupUpperCaseRuns(string, words) {
 }
 
 /**
-  Identify UPPERCASE words and transliterate them according to a mapping option
+  Identify UPPERCASE words and transliterate them in the given direction
 
-  A single capital letter is ambiguous: “Ё” is both “Jo” and “JO”. It is considered
-  uppercase only if its run of neighbouring uppercase words contains a word with
-  2 or more letters. Otherwise it is left for the regular (title case) transliteration.
+  A single capital letter is ambiguous: “Ё” is both “Jo” and “JO”. It is considered uppercase only if its run of neighbouring uppercase words contains a word with 2 or more letters. Otherwise it is left for the regular (title case) transliteration.
 
   Examples
   Ё БРАНЁ → JO BRAŇO
   БРАНЁ Ё Ё → BRAŇO JO JO
 
   Counterexamples (no uppercase context)
-  Ё → Ё
-  Ё Ё дома → Ё Ё дома
+  Ё → Jo
+  Ё Ё дома → Jo Jo doma
 
   @param {string} string - text for mapping
   @param {string} direction - latCyr | cyrLat
-  @returns {string} transliterated upper case text
+  @returns {string} - transliterated upper case text
 */
 export function processUpperCase(string, direction) {
   const { applyTransformations } = direction === "latCyr" ? latCyr : cyrLat;

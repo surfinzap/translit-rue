@@ -10,7 +10,7 @@ export const vowelsLowerCase = {
   cyrillicSoft: "яєїёю",
 };
 
-const latinLowerCase = "a-záäčďéěíĺľňóôöőŕřšťúüűůýŷž";
+const latinLowerCase = "a-záäčďéěëíĺľňóôöőŕřšťúüűůýŷž";
 const cyrillicLowerCase = "абвгґдезіийклмнопрстуфъыьцчжшїщёєюях";
 const lowerCaseChars = latinLowerCase + cyrillicLowerCase;
 const upperCaseChars = lowerCaseChars.toUpperCase();
@@ -24,11 +24,8 @@ export const chars = {
   all: allChars,
 };
 
-const exceptions = {
-  "text": "текст",
-  "taxi": "таксі",
-  "jožk": "йожк",
-};
+// words with irregular spelling, lower case only; none are known at the moment
+const exceptions = {};
 
 const exceptionsCapitalized = {};
 
@@ -69,6 +66,11 @@ export const mapping = {
     "x": "х",
     "Y": "У",
     "y": "у",
+  },
+  "homoglyphsToCyrillic": {
+    // One way only: the Rusyn Latin alphabet has no “ë”, so a Cyrillic “ё” in a Latin word must not become one
+    "Ë": "Ё",
+    "ë": "ё",
   },
   "singleChars": {
     "a": "а",
@@ -134,7 +136,7 @@ export const mapping = {
     "je": "є",
     "Je": "Є",
     "’o": "ё",
-    "’O": "Ë",
+    "’O": "Ё",
     "ji": "ї",
     "Ji": "Ї",
     "ch": "х",
@@ -153,10 +155,12 @@ export const mapping = {
     "Ž’": "Жь",
   },
   "hardConsonants": {
-    // cja, cji, cjo, cju, sja, sji, sjo, sju, rja, rji, rjo, rju, zja, zji, zjo, zju
+    // c’, s’, r’, z’, ž’ + a, e, i, o, u
     // keep these characters together, do not optimize by removing first letters
     "c’a": "ця",
     "C’a": "Ця",
+    "c’e": "цє",
+    "C’e": "Цє",
     "c’i": "цї",
     "C’i": "Цї",
     "c’o": "цё",
@@ -165,6 +169,8 @@ export const mapping = {
     "C’u": "Цю",
     "s’a": "ся",
     "S’a": "Ся",
+    "s’e": "сє",
+    "S’e": "Сє",
     "s’i": "сї",
     "S’i": "Сї",
     "s’o": "сё",
@@ -173,6 +179,8 @@ export const mapping = {
     "S’u": "Сю",
     "r’a": "ря",
     "R’a": "Ря",
+    "r’e": "рє",
+    "R’e": "Рє",
     "r’i": "рї",
     "R’i": "Рї",
     "r’o": "рё",
@@ -181,6 +189,8 @@ export const mapping = {
     "R’u": "Рю",
     "z’a": "зя",
     "Z’a": "Зя",
+    "z’e": "зє",
+    "Z’e": "Зє",
     "z’i": "зї",
     "Z’i": "Зї",
     "z’o": "зё",
@@ -189,6 +199,8 @@ export const mapping = {
     "Z’u": "Зю",
     "ž’a": "жя",
     "Ž’a": "Жя",
+    "ž’e": "жє",
+    "Ž’e": "Жє",
     "ž’i": "жї",
     "Ž’i": "Жї",
     "ž’o": "жё",
@@ -207,10 +219,38 @@ export const mapping = {
     "zju": "зъю",
     "Zju": "Зъю",
 
-    "R’jo": "Рьё",
+    // ď, ť, ň, ľ, c’, s’, r’, z’ + jo: “ь” separates the consonant from “ё”
+    // “ьє”, “ья”, “ьї”, “ью” need no entry, their letters convert one by one; “jo” alone would become “йо”
+    "ďjo": "дьё",
+    "Ďjo": "Дьё",
+    "ťjo": "тьё",
+    "Ťjo": "Тьё",
+    "ňjo": "ньё",
+    "Ňjo": "Ньё",
+    "ľjo": "льё",
+    "Ľjo": "Льё",
+    "c’jo": "цьё",
+    "C’jo": "Цьё",
+    "s’jo": "сьё",
+    "S’jo": "Сьё",
     "r’jo": "рьё",
+    "R’jo": "Рьё",
+    "z’jo": "зьё",
+    "Z’jo": "Зьё",
 
-    "bji": "бъї",
+    // b, p, v, m, f + jo
+    // they have no soft form in Latin, so “ё” after them is “jo” and not “’o”
+    // other consonants are left out on purpose: “йо” stays in Pchjongjang → Пхйонґянґ; for ž, š, č see joAfterSibilants
+    "bjo": "бё",
+    "Bjo": "Бё",
+    "pjo": "пё",
+    "Pjo": "Пё",
+    "vjo": "вё",
+    "Vjo": "Вё",
+    "mjo": "мё",
+    "Mjo": "Мё",
+    "fjo": "фё",
+    "Fjo": "Фё",
 
     // d + ja, je, ji, jo, ju
     "dja": "дъя",
@@ -236,9 +276,88 @@ export const mapping = {
     "Njo": "Нъё",
     "Nju": "Нъю",
 
-    // haven’t found examples for:
+    // t, l, c, s, r: softness after them is written with a caron or “’”, so a plain “j” before a vowel means “ъ”
+    // only s and r have example words (disjunkcija, interjekcija)
     // t + ja, je, ji, jo, ju
+    "tja": "тъя",
+    "tje": "тъє",
+    "tji": "тъї",
+    "tjo": "тъё",
+    "tju": "тъю",
+    "Tja": "Тъя",
+    "Tje": "Тъє",
+    "Tji": "Тъї",
+    "Tjo": "Тъё",
+    "Tju": "Тъю",
+
     // l + ja, je, ji, jo, ju
+    "lja": "лъя",
+    "lje": "лъє",
+    "lji": "лъї",
+    "ljo": "лъё",
+    "lju": "лъю",
+    "Lja": "Лъя",
+    "Lje": "Лъє",
+    "Lji": "Лъї",
+    "Ljo": "Лъё",
+    "Lju": "Лъю",
+
+    // c + ja, je, ji, jo, ju
+    "cja": "цъя",
+    "cje": "цъє",
+    "cji": "цъї",
+    "cjo": "цъё",
+    "cju": "цъю",
+    "Cja": "Цъя",
+    "Cje": "Цъє",
+    "Cji": "Цъї",
+    "Cjo": "Цъё",
+    "Cju": "Цъю",
+
+    // s + ja, je, ji, jo, ju
+    "sja": "съя",
+    "sje": "съє",
+    "sji": "съї",
+    "sjo": "съё",
+    "sju": "съю",
+    "Sja": "Съя",
+    "Sje": "Съє",
+    "Sji": "Съї",
+    "Sjo": "Съё",
+    "Sju": "Съю",
+
+    // r + ja, je, ji, jo, ju
+    "rja": "ръя",
+    "rje": "ръє",
+    "rji": "ръї",
+    "rjo": "ръё",
+    "rju": "ръю",
+    "Rja": "Ръя",
+    "Rje": "Ръє",
+    "Rji": "Ръї",
+    "Rjo": "Ръё",
+    "Rju": "Ръю",
+  },
+  "hardSignAfterB": {
+    // Cyrillic → Latin only: “ъ” is not written after “б” (objisty → обїсти), but the older spelling “объїсти” is still read
+    "bja": "бъя",
+    "bje": "бъє",
+    "bji": "бъї",
+    "bjo": "бъё",
+    "bju": "бъю",
+  },
+  "joAfterSibilants": {
+    // Latin → Cyrillic only: “ё” after “ж”, “ш”, “ч”, “щ” is written “’o” (Myž’o → Мижё), but “jo” is still read
+    // “ja”, “je”, “ji”, “ju” need no entry, their letters convert one by one; “jo” alone would become “йо”
+    // “šč” goes before “č”, which is its part
+    "ščjo": "щё",
+    "Ščjo": "Щё",
+    "žjo": "жё",
+    "Žjo": "Жё",
+    "šjo": "шё",
+    "Šjo": "Шё",
+    "čjo": "чё",
+    "Čjo": "Чё",
   },
   "softVowels": {
     "ja": "я",

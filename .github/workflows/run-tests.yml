@@ -30,18 +30,28 @@ jobs:
 
       - run: pnpm install
 
+      - run: pnpm lint
+      - run: pnpm format:check
+
+      # tests/dist.test.js needs the builds
+      - run: pnpm build
+
       # Run tests and extract the passing test count from vitest's summary line
       - name: Run tests and capture output
         id: test_count
         env:
           CI: true
         run: |
-          TEST_OUTPUT=$(pnpm test --reporter=default 2>&1)
-          echo "$TEST_OUTPUT"
-          PASSING_TESTS=$(echo "$TEST_OUTPUT" | grep "Tests" | grep -o '[0-9]\+ passed' | grep -o '[0-9]\+')
-          echo "Passing tests: $PASSING_TESTS"
-          # Create JSON file with the test count
-          echo "{ \"schemaVersion\": 1, \"label\": \"tests\", \"message\": \"$PASSING_TESTS tests passing\", \"color\": \"#157e63\" }" > tests-status.json
+          if TEST_OUTPUT=$(pnpm test --reporter=default 2>&1); then
+            echo "$TEST_OUTPUT"
+            PASSING_TESTS=$(echo "$TEST_OUTPUT" | grep "Tests" | grep -o '[0-9]\+ passed' | grep -o '[0-9]\+')
+            echo "Passing tests: $PASSING_TESTS"
+            # Create JSON file with the test count
+            echo "{ \"schemaVersion\": 1, \"label\": \"tests\", \"message\": \"$PASSING_TESTS tests passing\", \"color\": \"#157e63\" }" > tests-status.json
+          else
+            echo "$TEST_OUTPUT"
+            exit 1
+          fi
 
       # Commit the updated JSON file back to the repo
       - name: Commit test count JSON

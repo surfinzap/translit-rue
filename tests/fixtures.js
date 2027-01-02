@@ -11,7 +11,7 @@ export function mapArrayToUpperCase(testCase) {
   return testCase.map((test) => test.map((item) => item.toUpperCase()));
 }
 
-export let lowerCaseWords = {
+export let words = {
   "zazr’ila": "зазрїла",
   "Otec’": "Отець",
   "c’ile": "цїле",
@@ -66,18 +66,36 @@ export let lowerCaseWords = {
   "car’u": "царю",
   "Chlopci": "Хлопці",
   "chyža": "хижа",
-  "text Text": "текст Текст", // exception
-  "Text text": "Текст текст", // exception
-  "text": "текст", // exception
-  "textovŷj": "текстовый", // exception
-  "Textovŷj": "Текстовый", // exception
-  "taxi": "таксі", // exception
-  "Taxi": "Таксі", // exception
-  "Jožko": "Йожко", // exception
-  "Jožkovomu": "Йожковому", // exception
+
+  // foreign words with “ks”, also often typed with “x”
+  "tekst Tekst": "текст Текст",
+  "Tekst tekst": "Текст текст",
+  "tekst": "текст",
+  "teksťi": "текстї",
+  "tekstovŷj": "текстовый",
+  "Tekstovŷj": "Текстовый",
+  "taksi": "таксі",
+  "Taksi": "Таксі",
+  "taksacija": "таксація",
+  "sintaksis": "сінтаксіс",
+  "leksika": "лексіка",
+  "luksus": "луксус",
+
+  // йо at the beginning of a word
+  "Jožko": "Йожко",
+  "Jožkovomu": "Йожковому",
 
   "ser’jozno": "серьёзно",
-  "objisty": "объїсти",
+  "Iľja": "Ілья",
+  "Iľjo": "Ільё",
+  "Iľjom": "Ільём",
+  "Iľjov": "Ільёв",
+  "objisty": "обїсти",
+  "objidnaty": "обїднати",
+  "Objidnaty": "Обїднати",
+  "objidnavka": "обїднавка",
+  "objimaty": "обїмати",
+  "odjisty": "одъїсти",
   "zjazvene": "зъязвене",
   "Zjavyla": "Зъявила",
   "Myž’ko": "Мижько",
@@ -94,6 +112,18 @@ export let lowerCaseWords = {
   "Myž’o": "Мижё",
   "Myž’a": "Мижя",
   "Myž’u": "Мижю",
+  "poberež’a": "побережя",
+  "posudž’ovaňa": "посуджёваня",
+  "Oš’o": "Ошё",
+
+  // s, z, r + ’e
+  "pes’e": "песє",
+  "Pes’e": "Песє",
+  "kiz’e": "кізє",
+  "Dr’enic’a": "Дрєніця",
+  // false positive: “ьє” is ’je
+  "kar’jera": "карьєра",
+  "monpans’je": "монпансьє",
 
   // Ja, je, ji, ju at the beginning of the word:
 
@@ -114,14 +144,30 @@ export let lowerCaseWords = {
   "zrivňovaty": "зрівнёвати",
   "čeľustnŷj": "челюстный",
 
-  // jo is a special case
-  // majority of words starts with "йо"
+  // jo at the beginning of the word that stays “йо”
   "jotovanŷma": "йотованыма",
   "Joakim": "Йоакім",
   "jobovskŷj": "йобовскый",
   "Johanesburg": "Йоганесбурґ",
   "Johanesburčan": "Йоганесбурчан",
   "jogurt": "йоґурт",
+
+  // йо after ne-, de- and in Ňujor-
+  "nejotovanŷj": "нейотованый",
+  "Nejotovanŷj": "Нейотованый",
+  "nejodovanŷj": "нейодованый",
+  "dejonizacija": "дейонізація",
+  "Dejonizacija": "Дейонізація",
+  "Ňujorčan": "Нюйорчан",
+  "Ňujorčanka": "Нюйорчанка",
+  "ňujor’skŷj": "нюйорьскый",
+  // false positives: ё after a vowel
+  "rajonizacija": "раёнізація",
+  "bujon": "буён",
+  "pejorativnŷj": "пеёратівный",
+  "klejovŷj": "клеёвый",
+  "najomnyk": "наёмник",
+  "prejidženŷj": "преїдженый",
 
   // consecutive soft vowels
   "jajaj": "яяй",
@@ -168,18 +214,21 @@ export let lowerCaseWords = {
   "O-Jo-Joj": "О-Ё-Ёй",
   "o-jo-joj": "о-ё-ёй",
 
-  // exceptions
+  // joho, jomu
   "joho": "ёго",
   "jomu": "ёму",
   "Joho": "Ёго",
   "Jomu": "Ёму",
 
-  // Ja, je, ji, jo, ju before a vowel:
+  // Ja, je, ji, jo, ju after a vowel:
   "bajusatŷj": "баюсатый",
   "Bajerivc’i": "Баєрівцї",
   "hajik": "гаїк",
   "zajačaty": "заячати",
   "lyšajovŷj": "лишаёвый",
+  "koľajovŷj": "коляёвый",
+  "jednokoľajovŷj": "єдноколяёвый",
+  "buďejovic’kŷj": "будєёвіцькый",
 
   "akceleracija": "акцелерація",
   "akciji": "акції",
@@ -242,7 +291,17 @@ export let lowerCaseWords = {
   "leoparďij": "леопардїй",
   "beznaďijno": "безнадїйно",
 
-  //d + ja, je, ji, jo, ju
+  // b, p, v, m, f + jo
+  "bjo": "бё",
+  "Bjo": "Бё",
+  "Vorobjov": "Воробёв",
+  "Solovjov": "Соловёв",
+  "fjord": "фёрд",
+  "Fjord": "Фёрд",
+  // false positive: “йо” after another consonant
+  "Pchjongjang": "Пхйонґянґ",
+
+  // d + ja, je, ji, jo, ju
   "predjidlo": "предъїдло",
   "adjektiviv": "адъєктівів",
   "nadjazd": "надъязд",
@@ -252,20 +311,33 @@ export let lowerCaseWords = {
   "konjunktura": "конъюнктура",
   "injekcija": "інъєкція",
 
+  // s + ju, r + je (no examples for other vowels)
+  "disjunkcija": "дісъюнкція",
+  "Disjunkcija": "Дісъюнкція",
+  "interjekcija": "інтеръєкція",
+  "Interjekcija": "Інтеръєкція",
+  // false positive: “ь” and not “ъ” after r’
+  "inter’jer": "інтерьєр",
+
   // missing examples for:
   // t + ja, je, ji, jo, ju
   // l + ja, je, ji, jo, ju
+  // c + ja, je, ji, jo, ju
 
   // superlative
   "najatraktivňišŷj": "найатрактівнїшый",
   "najelegantňišŷj": "найелеґантнїшый",
   "najinteligentňišŷj": "найінтеліґентнїшый",
   "najužasňišŷj": "найужаснїшый",
+  "najostr’išŷj": "найострїшый",
+  "najostr’iše": "найострїше",
 
   "Najatraktivňišŷj": "Найатрактівнїшый",
   "Najelegantňišŷj": "Найелеґантнїшый",
   "Najinteligentňišŷj": "Найінтеліґентнїшый",
   "Najužasňišŷj": "Найужаснїшый",
+  "Najostr’išŷj": "Найострїшый",
+  "Najostr’iše": "Найострїше",
 
   // superlative inflection
   "najobľubleňišŷj": "найоблюбленїшый",
