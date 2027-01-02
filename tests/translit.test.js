@@ -118,6 +118,38 @@ describe("No word boundary after an accented letter", () => {
   }
 });
 
+describe("jo after a soft consonant", () => {
+  // single syllables, because only r’ and ľ have an example word
+  for (const [latin, cyrillic] of [
+    ["ďjo", "дьё"],
+    ["Ďjo", "Дьё"],
+    ["ťjo", "тьё"],
+    ["Ťjo", "Тьё"],
+    ["ňjo", "ньё"],
+    ["Ňjo", "Ньё"],
+    ["ľjo", "льё"],
+    ["Ľjo", "Льё"],
+    ["c’jo", "цьё"],
+    ["C’jo", "Цьё"],
+    ["s’jo", "сьё"],
+    ["S’jo", "Сьё"],
+    ["r’jo", "рьё"],
+    ["R’jo", "Рьё"],
+    ["z’jo", "зьё"],
+    ["Z’jo", "Зьё"],
+    // false positives: no “ь” without “j”, and “ъ” after a hard consonant
+    ["ňo", "нё"],
+    ["s’o", "сё"],
+    ["njo", "нъё"],
+    ["sjo", "съё"],
+  ]) {
+    it(`${latin} ↔ ${cyrillic}`, () => {
+      expect(translit(latin, "latCyr")).toBe(cyrillic);
+      expect(translit(cyrillic, "cyrLat")).toBe(latin);
+    });
+  }
+});
+
 describe("jo after b, p, v, m, f", () => {
   // single syllables, because not every pair has an example word
   for (const [latin, cyrillic] of [

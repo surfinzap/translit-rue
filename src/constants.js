@@ -219,8 +219,24 @@ export const mapping = {
     "zju": "зъю",
     "Zju": "Зъю",
 
-    "R’jo": "Рьё",
+    // ď, ť, ň, ľ, c’, s’, r’, z’ + jo: “ь” separates the consonant from “ё”
+    // “ьє”, “ья”, “ьї”, “ью” need no entry, their letters convert one by one; “jo” alone would become “йо”
+    "ďjo": "дьё",
+    "Ďjo": "Дьё",
+    "ťjo": "тьё",
+    "Ťjo": "Тьё",
+    "ňjo": "ньё",
+    "Ňjo": "Ньё",
+    "ľjo": "льё",
+    "Ľjo": "Льё",
+    "c’jo": "цьё",
+    "C’jo": "Цьё",
+    "s’jo": "сьё",
+    "S’jo": "Сьё",
     "r’jo": "рьё",
+    "R’jo": "Рьё",
+    "z’jo": "зьё",
+    "Z’jo": "Зьё",
 
     // b, p, v, m, f + jo
     // they have no soft form in Latin, so “ё” after them is “jo” and not “’o”

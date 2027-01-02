@@ -13,6 +13,7 @@
 - Fixed `’O` producing a Latin `Ë` instead of a Cyrillic `Ё`, and `Ё` after a consonant being left in Cyrillic, when the word is not all uppercase (e.g. `МижЁ` gave `MyžЁ` instead of `Myž’O`)
 - Fixed a Latin `ë` typed instead of a Cyrillic `ё` not being recognized in a Cyrillic word or standing alone (e.g. `Бранë` with a Latin `ë` gave `Branë` instead of `Braňo`, `Ë дома` with a Latin `Ë` gave `’O doma` instead of `Jo doma`)
 - Fixed `jo` ↔ `ё` after `b`, `p`, `v`, `m`, `f` (e.g. `bjo` gave `бйо` instead of `бё`, and `бё` gave `b’o` instead of `bjo`)
+- Fixed `jo` ↔ `ё` after a soft consonant other than `r’` (e.g. `Iľjom` gave `Ільйом` instead of `Ільём`, and `Ільём` gave `Iľ’om` instead of `Iľjom`)
 - Fixed `’e` ↔ `є` after `c`, `s`, `r`, `z`, `ž` (e.g. `pes’e` gave `песье` instead of `песє`, and `песє` gave `pesje` instead of `pes’e`)
 - Fixed an extra `ъ` in `bji` → `бї` (e.g. `objidnaty` gave `объїднати` instead of `обїднати`, `objisty` gave `объїсти` instead of `обїсти`). The older spelling `объїсти` still gives `objisty`
 - Fixed `ъ` before a soft vowel after `т`, `л`, `ц`, `с`, `р` in both directions (e.g. `interjekcija` gave `інтерєкція` instead of `інтеръєкція`, and `інтеръєкція` gave `interъjekcija` instead of `interjekcija`)
