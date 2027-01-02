@@ -261,6 +261,7 @@ export function applyTransformations(string) {
     mapping.exceptions,
     mapping.dtnlVowel,
     mapping.johoJomu,
+    mapping.joAfterSibilants,
     mapping.hardConsonants,
     mapping.dtnlAtWordEnd,
     mapping.digraphs,

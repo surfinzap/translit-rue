@@ -106,12 +106,7 @@ describe("Any apostrophe before a consonant", () => {
 
 // made-up strings: an accented letter before “j” does not start a new word
 describe("No word boundary after an accented letter", () => {
-  for (const [latin, cyrillic] of [
-    ["čjovha", "чйовга"],
-    ["ČJOVHA", "ЧЙОВГА"],
-    ["čjojo", "чйоё"],
-    ["šnajatraktivňišŷj", "шнаятрактівнїшый"],
-  ]) {
+  for (const [latin, cyrillic] of [["šnajatraktivňišŷj", "шнаятрактівнїшый"]]) {
     it(`${latin} → ${cyrillic}`, () => {
       expect(translit(latin, "latCyr")).toBe(cyrillic);
     });
@@ -172,6 +167,41 @@ describe("jo after b, p, v, m, f", () => {
 
   it("b’o → бё, one way only", () => {
     expect(translit("b’o", "latCyr")).toBe("бё");
+  });
+});
+
+describe("j typed instead of ’ after ž, š, č, šč", () => {
+  for (const [input, cyrillic, latin] of [
+    ["Myžjo", "Мижё", "Myž’o"],
+    ["Myžja", "Мижя", "Myž’a"],
+    ["Myžju", "Мижю", "Myž’u"],
+    ["poberežja", "побережя", "poberež’a"],
+    ["posudžjovaňa", "посуджёваня", "posudž’ovaňa"],
+    ["Ošjo", "Ошё", "Oš’o"],
+    // single syllables, because there are no example words
+    ["žjo", "жё", "ž’o"],
+    ["Žjo", "Жё", "Ž’o"],
+    ["šjo", "шё", "š’o"],
+    ["Šjo", "Шё", "Š’o"],
+    ["čjo", "чё", "č’o"],
+    ["Čjo", "Чё", "Č’o"],
+    ["ščjo", "щё", "šč’o"],
+    ["Ščjo", "Щё", "Šč’o"],
+  ]) {
+    it(`${input} → ${cyrillic} → ${latin}`, () => {
+      expect(translit(input, "latCyr")).toBe(cyrillic);
+      expect(translit(cyrillic, "cyrLat")).toBe(latin);
+      expect(translit(latin, "latCyr")).toBe(cyrillic);
+    });
+    it(`${input.toUpperCase()} → ${cyrillic.toUpperCase()}`, () => {
+      expect(translit(input.toUpperCase(), "latCyr")).toBe(
+        cyrillic.toUpperCase(),
+      );
+    });
+  }
+
+  it("keeps йо after ch: Pchjongjang → Пхйонґянґ", () => {
+    expect(translit("Pchjongjang", "latCyr")).toBe("Пхйонґянґ");
   });
 });
 

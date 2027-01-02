@@ -307,6 +307,16 @@ var u = {
 		bjo: "бъё",
 		bju: "бъю"
 	},
+	joAfterSibilants: {
+		ščjo: "щё",
+		Ščjo: "Щё",
+		žjo: "жё",
+		Žjo: "Жё",
+		šjo: "шё",
+		Šjo: "Шё",
+		čjo: "чё",
+		Čjo: "Чё"
+	},
 	softVowels: {
 		ja: "я",
 		je: "є",
@@ -480,6 +490,7 @@ function x(e) {
 		u.exceptions,
 		u.dtnlVowel,
 		u.johoJomu,
+		u.joAfterSibilants,
 		u.hardConsonants,
 		u.dtnlAtWordEnd,
 		u.digraphs,

@@ -8,7 +8,7 @@
 - Fixed `Jo` after an uppercase word (e.g. `BRAŇO Jo` gave `БРАНЁ Йо` instead of `БРАНЁ Ё`).
 - Fixed uppercase words written with a non-typographic apostrophe (e.g. `C'ILŶJ` gave `Ц'ІЛЫЙ` or `ЦьІЛЫЙ` instead of `ЦЇЛЫЙ`).
 - Fixed `Ňe`, `Ňo` and `Ňu` producing a Latin `H` instead of a Cyrillic `Н` (e.g. `Ňej` gave `Гєй` instead of `Нєй`)
-- Fixed an accented letter being treated as the start of a new word (e.g. `čjovha` gave `чёвга` instead of `чйовга`)
+- Fixed an accented letter being treated as the start of a new word (e.g. the made-up `šnajatraktivňišŷj` gave `шнайатрактівнїшый` instead of `шнаятрактівнїшый`)
 - Fixed a non-typographic apostrophe before a consonant not being recognized (e.g. `štos'ka` gave `штос'ка` instead of `штоська`, `ser'jozno` gave `сер'йозно` instead of `серьёзно`)
 - Fixed `’O` producing a Latin `Ë` instead of a Cyrillic `Ё`, and `Ё` after a consonant being left in Cyrillic, when the word is not all uppercase (e.g. `МижЁ` gave `MyžЁ` instead of `Myž’O`)
 - Fixed a Latin `ë` typed instead of a Cyrillic `ё` not being recognized in a Cyrillic word or standing alone (e.g. `Бранë` with a Latin `ë` gave `Branë` instead of `Braňo`, `Ë дома` with a Latin `Ë` gave `’O doma` instead of `Jo doma`)
@@ -22,6 +22,7 @@
 - Fixed superlatives with `’` in the stem (e.g. `najostr’išŷj` gave `наёстрїшый` instead of `найострїшый`)
 - Fixed `x` in the Latin text, as the Rusyn Latin alphabet has no `x` (e.g. `текст` gave `text` instead of `tekst`, `сінтаксіс` gave `sintaxis` instead of `sintaksis`, `текстї` gave `textji` instead of `teksťi`)
 - Fixed `x` typed in Latin words being left in the Cyrillic text (e.g. `luxus` gave `луxус` instead of `луксус`). A multiplication sign (`3 x 4`), an initial and Roman numerals (`XX`) keep their `x`
+- Fixed `jo` typed instead of `’o` after `ž`, `š`, `č`, `šč` (e.g. `Myžjo` gave `Мижйо` instead of `Мижё`, and `posudžjovaňa` gave `посуджйованя` instead of `посуджёваня`). The Latin output stays `’o` (`Мижё` gives `Myž’o`)
 
 ### 🔨 Maintenance
 - Test the distributed ES, CJS and UMD builds, not only the source

@@ -240,7 +240,7 @@ export const mapping = {
 
     // b, p, v, m, f + jo
     // they have no soft form in Latin, so “ё” after them is “jo” and not “’o”
-    // other consonants are left out on purpose: “йо” stays in Pchjongjang → Пхйонґянґ
+    // other consonants are left out on purpose: “йо” stays in Pchjongjang → Пхйонґянґ; for ž, š, č see joAfterSibilants
     "bjo": "бё",
     "Bjo": "Бё",
     "pjo": "пё",
@@ -345,6 +345,19 @@ export const mapping = {
     "bji": "бъї",
     "bjo": "бъё",
     "bju": "бъю",
+  },
+  "joAfterSibilants": {
+    // Latin → Cyrillic only: “ё” after “ж”, “ш”, “ч”, “щ” is written “’o” (Myž’o → Мижё), but “jo” is still read
+    // “ja”, “je”, “ji”, “ju” need no entry, their letters convert one by one; “jo” alone would become “йо”
+    // “šč” goes before “č”, which is its part
+    "ščjo": "щё",
+    "Ščjo": "Щё",
+    "žjo": "жё",
+    "Žjo": "Жё",
+    "šjo": "шё",
+    "Šjo": "Шё",
+    "čjo": "чё",
+    "Čjo": "Чё",
   },
   "softVowels": {
     "ja": "я",
